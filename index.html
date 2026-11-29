@@ -4,14 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>mandy404.</title>
-<meta name="description" content="Intrusive thoughts turned into interactive experiments. Small experiments. Bigger questions.">
+<meta name="description" content="A collection of interactive experiments inspired by intrusive thoughts and actual research.">
 <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-<style>*{box-sizing:border-box}body{margin:0;background:#F3F0E7;color:#242424;font:16px/1.55 Arial,sans-serif}main{max-width:1040px;margin:auto;padding:24px}header,footer{border-block:1px solid;padding:20px 0}small,.label{font:11px/1.5 monospace;letter-spacing:.04em}.meta{display:flex;justify-content:space-between;gap:12px}h1{font:bold clamp(48px,10vw,100px)/1 monospace;letter-spacing:-.085em;margin:30px 0}h1 span,h3 span{color:#E64B32}h2,h3,.lead{font-family:Georgia,serif}h2{font-size:30px;margin:24px 0 12px}h3{font-size:clamp(34px,6vw,52px);line-height:1.04;letter-spacing:-.04em;margin:12px 0}.lead{font-size:26px;line-height:1.3}.stamp{float:right;border:1px dashed;border-radius:50%;background:#E7E88B;width:105px;height:105px;display:grid;place-content:center;text-align:center;transform:rotate(12deg);font:12px monospace}.card{border:1px solid;margin:16px 0;overflow:hidden}.art{display:block;width:100%;height:auto}.content{padding:20px}.question{background:#E8E4D9;padding:16px;margin:18px 0}.question strong{display:block;margin-top:8px}.rabbit{border-top:1px solid;padding-top:16px}.rabbit a,.cta{color:#B93723;font-weight:bold}.strip{text-align:center;padding:12px;font:italic 13px Arial}.upcoming{display:grid;grid-template-columns:1fr 1fr;gap:20px}.upcoming .card{display:flex;flex-direction:column}.upcoming .content{flex:1}.placeholder{border:1px solid #B9B5A9;padding:20px;color:#68645C}.notice{text-align:center;padding:30px 0}.notice b{display:inline-block;border:1px solid #B93723;color:#B93723;padding:5px 12px;transform:rotate(-3deg);font: bold 12px monospace}footer h2{font-size:38px;line-height:1.1} @media(max-width:650px){main{padding:16px}.upcoming{display:block}.content{padding:16px}.stamp{width:82px;height:82px;font-size:10px}}a:focus-visible{outline:2px solid #242424;outline-offset:4px}.cta{display:block;width:fit-content}.rabbit:has(>.cta){padding-top:16px}</style>
+<style>*{box-sizing:border-box}body{margin:0;background:#F3F0E7;color:#242424;font:16px/1.55 Arial,sans-serif}main{max-width:1040px;margin:auto;padding:24px}header,footer{border-block:1px solid;padding:20px 0}small,.label{font:11px/1.5 monospace;letter-spacing:.04em}.meta{display:flex;justify-content:space-between;gap:12px}h1{font:bold clamp(48px,10vw,100px)/1 monospace;letter-spacing:-.085em;margin:30px 0}h1 span,h3 span{color:#E64B32}h2,h3,.lead{font-family:Georgia,serif}h2{font-size:30px;margin:24px 0 12px}h3{font-size:clamp(34px,6vw,52px);line-height:1.04;letter-spacing:-.04em;margin:12px 0}.lead{font-size:26px;line-height:1.3}.stamp{float:right;border:1px dashed;border-radius:50%;background:#E7E88B;width:105px;height:105px;display:grid;place-content:center;text-align:center;transform:rotate(12deg);font:12px monospace}.card{border:1px solid;margin:16px 0;overflow:hidden}.art{display:block;width:100%;height:auto}.content{padding:20px}.question{background:#E8E4D9;padding:16px;margin:18px 0}.question strong{display:block;margin-top:8px}.rabbit{border-top:1px solid;padding-top:16px}.rabbit a,.cta{color:#B93723;font-weight:bold}.strip{text-align:center;padding:12px;font:italic 13px Arial}.upcoming{display:grid;grid-template-columns:1fr 1fr;gap:20px}.upcoming .card{display:flex;flex-direction:column}.upcoming .content{flex:1}.placeholder{border:1px solid #B9B5A9;padding:20px;color:#68645C}.notice{text-align:center;padding:30px 0}.notice b{display:inline-block;border:1px solid #B93723;color:#B93723;padding:5px 12px;transform:rotate(-3deg);font: bold 12px monospace}footer h2{font-size:38px;line-height:1.1} @media(max-width:650px){main{padding:16px}.upcoming{display:block}.content{padding:16px}.stamp{width:82px;height:82px;font-size:10px}}a:focus-visible{outline:2px solid #242424;outline-offset:4px}.cta{display:block;width:fit-content}.rabbit:has(>.cta){padding-top:16px}
+.hero{padding:10px 0 18px}
+.hero-intro,.footer-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px}
+.hero-intro .lead{margin:0 0 8px}
+.hero-description{max-width:32rem;margin:0}
+.hero .stamp,.footer-heading .stamp{float:none;justify-self:end;margin-right:5px}
+.hero .stamp{width:86px;height:86px;font-size:10px}
+.hero + h2{margin-top:18px}
+.footer-heading h2{margin:0;font-size:clamp(19px,5.8vw,38px)}
+@media(max-width:650px){
+  .hero{padding:4px 0 14px}
+  .hero-intro,.footer-heading{gap:12px}
+  .hero-intro .lead{font-size:clamp(20px,6.15vw,26px)}
+  .hero .stamp,.footer-heading .stamp{width:64px;height:64px;font-size:8px;margin-right:3px}
+  .hero-description{font-size:15px}
+}
+@media(max-width:450px){.footer-heading h2{font-size:clamp(19px,5.15vw,23px)}}
+@media(max-width:350px){.footer-heading h2{text-wrap:balance}.footer-heading h2 br{display:none}}
+</style>
 <link rel="canonical" href="https://365yoyo.github.io/mandy404/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="mandy404.">
 <meta property="og:title" content="mandy404.">
-<meta property="og:description" content="Intrusive thoughts turned into interactive experiments. Small experiments. Bigger questions.">
+<meta property="og:description" content="A collection of interactive experiments inspired by intrusive thoughts and actual research.">
 <meta property="og:url" content="https://365yoyo.github.io/mandy404/">
 <meta property="og:image" content="https://365yoyo.github.io/mandy404/assets/social-mandy404.png">
 <meta property="og:image:type" content="image/png">
@@ -26,16 +44,16 @@
 <span>AN INDEPENDENT INTERNET PROJECT</span>
 <span>EST. 2026</span>
 </div>
-<header>
+<header class="hero">
 <h1>mandy404<span>.</span>
 </h1>
-<div class="stamp">100%<br>UNSOLICITED<br>CURIOSITY</div>
+<div class="hero-intro">
+<div>
 <p class="lead">Nobody asked.<br>I wanted to find out.</p>
-<p class="lead">Intrusive thoughts turned into interactive experiments.</p>
-<p>Small experiments. Bigger questions.</p>
-<p>
-<i>No lab. Just a dream and Codex.</i>
-</p>
+<p class="hero-description">A collection of interactive experiments inspired by intrusive thoughts and actual research.</p>
+</div>
+<div class="stamp">100%<br>UNSOLICITED<br>CURIOSITY</div>
+</div>
 </header>
 <h2>Things I've poked.</h2>
 <article class="card">
@@ -124,17 +142,16 @@
 </p>
 </div>
 <footer>
+<div class="footer-heading">
+<h2>I poke things.<br> You get to poke them too.</h2>
 <div class="stamp">STAY<br>CURIOUS.<br>:)</div>
-<h2>I poke things.<br>You get to poke<br>them too.</h2>
+</div>
 <p>Inspired by actual research. Recreationally poked at by mandy404.</p>
 <hr>
 <div class="meta label">
 <span>© 2026 mandy404.</span>
 <span>MADE OUT OF CURIOSITY.</span>
 </div>
-<p>
-<small>No grand ambitions. Just questionable amounts of curiosity.</small>
-</p>
 </footer>
 </main>
 </body>
