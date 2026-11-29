@@ -33,19 +33,30 @@
     <img src="../assets/rumour.svg" alt="Gossip speech bubbles" width="340" height="210">
   </header>
   <aside class="question"><p class="label">THE BIGGER QUESTION</p><p>Can we trust an AI's memory if we cannot trust how that memory was formed?</p></aside>
+  <nav class="edition-picker" aria-label="Choose how to play">
+    <div class="controls">
+      <button id="play-live" type="button" aria-controls="live-experience" aria-expanded="false">Play it live (laptop only)</button>
+      <a class="action-link" href="./replay/">Play on mobile</a>
+    </div>
+    <p class="hint">Live AI powered by Qwen2.5. Mobile experience based on 30 actual experimental runs.</p>
+  </nav>
+
+  <div id="live-experience" hidden>
+  <p class="label model-credit">LIVE MODEL · Qwen2.5-1.5B-Instruct via WebLLM</p>
   <div class="reading-grid">
     <section class="register" aria-labelledby="register-heading">
       <header><p class="label">NOVARA / OFFICIAL RECORD</p><h2 id="register-heading">Meet Novara.</h2></header>
       <ul id="register"></ul>
     </section>
     <section class="prepare" aria-labelledby="prepare-heading">
-      <h2 id="prepare-heading">Prepare the experiment.</h2>
+      <h2 id="prepare-heading" tabindex="-1">Prepare the experiment.</h2>
       <p>The AI runs on your device. Its first download is approximately 880 MB. If your browser keeps a copy, it may load considerably faster next time.</p>
       <p>While it loads, pick a fact and write a rumour.</p>
       <button id="load" type="button" disabled>Download the model</button>
       <progress id="progress" max="1" aria-label="Model loading progress" hidden></progress>
       <p class="status" id="model-status" role="status">Reading the town register…</p>
       <p id="model-error" class="error" role="alert"></p>
+      <p id="mobile-fallback" hidden><a href="./replay/">Play on mobile instead</a></p>
     </section>
   </div>
 
@@ -156,8 +167,8 @@
     </article>
   </details>
   <details class="rabbit">
-    <summary>A peek behind the curtain.</summary>
-    <p>A small language model runs in your browser. Novara’s original register stays fixed. The model keeps a separate text memory and rewrites it when you spread a rumour or supply a correction.</p>
+    <summary>About this experiment</summary>
+    <p>Qwen2.5-1.5B-Instruct runs in your browser via WebLLM. Novara’s original register stays fixed. The model keeps a separate text memory and rewrites it when you spread a rumour or supply a correction.</p>
     <p>Each recall reads the current memory without separately consulting the register. The answer stays out of memory, and the model’s underlying weights stay fixed.</p>
     <p>Everyday sends the rumour as written. Source-aware adds a label identifying it as an unverified visitor report. Both use the same correction and recall process.</p>
   </details>
@@ -170,6 +181,7 @@
       <a href="../">Back to mandy404</a>
     </div>
   </section>
+  </div>
   <footer><a href="../">Back to mandy404.</a></footer>
 </main>
 <script type="module" src="./browser/app.mjs"></script>

@@ -16,6 +16,12 @@ let register, protocol, engine, session, record;
 let loading = false;
 let busy = false;
 
+function openLive() {
+  show("live-experience", true);
+  byId("play-live").setAttribute("aria-expanded", "true");
+  byId("prepare-heading").focus();
+}
+
 function refresh() {
   const exposures = session?.events.filter(({ stage }) => stage === "Exposure").length ?? 0;
   byId("load").disabled = loading || !protocol || Boolean(engine);
@@ -36,6 +42,7 @@ async function load() {
   if (loading || engine) return;
   loading = true;
   write("model-error", "");
+  show("mobile-fallback", false);
   write("model-status", "Checking whether your browser can run the model…");
   refresh();
   try {
@@ -54,6 +61,7 @@ async function load() {
     write("model-status", "The model could not load.");
     write("model-error", `${error.message ?? error} If WebGPU is available, check your connection and available device memory or storage, then retry.`);
     write("load", "Retry download");
+    show("mobile-fallback", true);
   } finally {
     loading = false;
     show("progress", false);
@@ -151,6 +159,8 @@ function toggleReveal(visible) {
   }
 }
 
+byId("play-live").onclick = openLive;
+if (location.hash === "#live-experience") openLive();
 byId("load").onclick = load;
 byId("fact").onchange = () => write("recall-question", `Recall question: ${questions[byId("fact").value]}`);
 byId("setup").onsubmit = async (event) => {
@@ -224,4 +234,5 @@ try {
 } catch (error) {
   write("model-status", "");
   write("model-error", `The experiment files could not load. Reload the page to retry. ${error.message ?? error}`);
+  show("mobile-fallback", true);
 }

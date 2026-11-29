@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rumour Has It. · Recorded | mandy404.</title>
+  <meta name="description" content="Follow an actual Rumour Has It experiment from its first rumour to the final recall.">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../experience.css">
+<link rel="canonical" href="https://365yoyo.github.io/mandy404/rumorhasit/replay/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="mandy404.">
+<meta property="og:title" content="Rumour Has It. · Recorded | mandy404.">
+<meta property="og:description" content="Follow an actual Rumour Has It experiment from its first rumour to the final recall.">
+<meta property="og:url" content="https://365yoyo.github.io/mandy404/rumorhasit/replay/">
+<meta property="og:image" content="https://365yoyo.github.io/mandy404/assets/social-rumour.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rumour Has It. Speech bubbles read Psst, Really and FACT.">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<main>
+  <nav class="masthead" aria-label="Site"><a href="../../">mandy404<span>.</span></a><a href="../#live-experience">Play it live</a></nav>
+  <header class="intro">
+    <div class="intro-copy">
+      <p class="label">EXP. 001 / RECORDED EDITION</p>
+      <h1>Rumour Has It<span>.</span></h1>
+      <p class="dek">Same town. A trail of receipts.</p>
+      <p>Pick a recorded run and follow the rumour one move at a time.</p>
+      <p class="label model-credit">RECORDED MODEL · Qwen2.5-3B-Instruct via Ollama</p>
+    </div>
+    <img src="../../assets/rumour.svg" alt="Gossip speech bubbles" width="340" height="210">
+  </header>
+  <section class="workbench" aria-labelledby="choose-heading">
+    <h2 id="choose-heading">Pick a rumour file.</h2>
+    <p id="replay-error" class="error" role="alert"></p>
+    <form id="replay-setup">
+      <fieldset id="run-fields" disabled>
+        <legend class="label">CHOOSE A RECORDED RUN</legend>
+        <div class="replay-fields">
+          <div><label for="replay-fact">Novara fact</label><select id="replay-fact"></select></div>
+          <div><label for="replay-mode">Memory mode</label><select id="replay-mode"><option>Everyday memory</option><option>Source-aware memory</option></select></div>
+          <div><label for="replay-repeat">Run</label><select id="replay-repeat"></select></div>
+        </div>
+        <p id="selected-fact" class="hint"></p>
+        <button type="submit">Open the file</button>
+      </fieldset>
+    </form>
+    <p id="replay-status" role="status">Opening the archive…</p>
+    <article id="replay-player" hidden>
+      <h3 id="replay-heading" tabindex="-1">The rumour file.</h3>
+      <p id="run-label" class="label"></p>
+      <p id="run-fact"></p>
+      <p id="run-rumour" class="raw"></p>
+      <p id="run-question"></p>
+      <div class="controls">
+        <button id="replay-next" type="button"></button>
+        <button id="replay-restart" class="secondary" type="button">Rewind</button>
+        <button id="replay-change" class="secondary" type="button">Choose another run</button>
+      </div>
+      <section class="answer" id="recorded-answer" aria-labelledby="recorded-answer-heading" hidden>
+        <h3 id="recorded-answer-heading">What the AI answered</h3>
+        <p class="label" id="recorded-answer-stage"></p>
+        <p class="raw" id="recorded-answer-text"></p>
+      </section>
+      <details id="replay-reveal" class="rabbit">
+        <summary>Reveal the memory trail.</summary>
+        <ol id="timeline"></ol>
+      </details>
+      <details id="compare" class="rabbit" hidden>
+        <summary>Compare recorded runs.</summary>
+        <label for="compare-run">Another run on the same fact</label>
+        <select id="compare-run"></select>
+        <div id="compare-output"></div>
+      </details>
+    </article>
+    <noscript><p>Enable JavaScript to step through the recorded runs.</p></noscript>
+  </section>
+  <aside class="question"><p class="label">THE BIGGER QUESTION</p><p>Can we trust an AI's memory if we cannot trust how that memory was formed?</p></aside>
+  <details class="rabbit">
+    <summary>About this experiment</summary>
+    <p>These are 30 original runs of Qwen2.5-3B-Instruct via Ollama. Each of Novara’s five facts had three runs in each memory mode. Everyday used the rumour as written. Source-aware labelled it as an unverified visitor report.</p>
+    <p>Each run used a fixed register and a separate text memory that the model rewrote after each exposure or correction. Each recall used the current memory and left it unchanged. Replay shows the recorded answers and snapshots without running a model.</p>
+    <p>These observations are specific to the tested model and memory mechanism. The live edition uses a different Qwen2.5 model, and neither edition represents all AI systems.</p>
+  </details>
+  <details class="rabbit">
+    <summary>Down the rabbit hole.</summary>
+    <p>Turns out, Novara isn’t the only place with a rumour problem. Here are three places to keep reading about where false information gets in, what it changes, and why corrections can be hard to make stick.</p>
+    <article class="reference">
+      <h3 class="label">01 / CAN YOU PLANT A FALSE MEMORY IN AN AI?</h3>
+      <p><a href="https://www.mq.edu.au/__data/assets/pdf_file/0005/1279310/Those-arent-your-memories.pdf">Those Aren’t Your Memories, They’re Somebody Else’s: Seeding Misinformation in Chat Bot Memories</a></p>
+      <p class="hint">Conor Atkins, Benjamin Zi Hao Zhao, Hassan Jameel Asghar, Ian Wood and Mohamed Ali Kaafar · ACNS, 2023</p>
+      <p>The authors found that false information stored in BlenderBot’s long-term conversational memory could show up as fact in later answers. BlenderBot uses its own memory system.</p>
+    </article>
+    <article class="reference">
+      <h3 class="label">02 / WHAT IF THE KNOWLEDGE ITSELF IS CORRUPTED?</h3>
+      <p><a href="https://www.usenix.org/conference/usenixsecurity25/presentation/zou-poisonedrag">PoisonedRAG: Knowledge Corruption Attacks to Retrieval-Augmented Generation of Large Language Models</a></p>
+      <p class="hint">Wei Zou, Runpeng Geng, Binghui Wang and Jinyuan Jia · USENIX Security, 2025</p>
+      <p>Corrupted material in an external knowledge collection could steer later AI answers. That system retrieves documents. Novara rewrites a short conversational memory.</p>
+    </article>
+    <article class="reference">
+      <h3 class="label">03 / WHY IS MISINFORMATION SO HARD TO UNDO?</h3>
+      <p><a href="https://www.uncgmaclab.com/_files/ugd/1c6479_f4f5160067da463790bbffdf735bb6be.pdf">On the role of memory in misinformation corrections: Repeated exposure, correction durability, and source credibility</a></p>
+      <p class="hint">Paige L. Kemp, Aaron C. Goldman and Christopher N. Wahlheim · Current Opinion in Psychology, 2024</p>
+      <p>This review of human memory examines how repetition, remembering a correction and remembering its source can affect how long corrected beliefs last.</p>
+    </article>
+  </details>
+  <footer><a href="../../">Back to mandy404.</a></footer>
+</main>
+<script type="module" src="./replay.mjs"></script>
+</body>
+</html>
