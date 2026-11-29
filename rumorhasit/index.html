@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rumour Has It. | mandy404.</title>
+  <meta name="description" content="Welcome to Novara, a fictional town with an artificial memory. Plant a rumour, repeat it, challenge it with evidence and see what survives.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./experience.css">
+<link rel="canonical" href="https://365yoyo.github.io/mandy404/rumorhasit/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="mandy404.">
+<meta property="og:title" content="Rumour Has It. | mandy404.">
+<meta property="og:description" content="Welcome to Novara, a fictional town with an artificial memory. Plant a rumour, repeat it, challenge it with evidence and see what survives.">
+<meta property="og:url" content="https://365yoyo.github.io/mandy404/rumorhasit/">
+<meta property="og:image" content="https://365yoyo.github.io/mandy404/assets/social-rumour.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rumour Has It. Speech bubbles read Psst, Really and FACT.">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<main>
+  <nav class="masthead" aria-label="Site"><a href="../">mandy404<span>.</span></a><span>AN INDEPENDENT INTERNET PROJECT</span></nav>
+  <header class="intro">
+    <div class="intro-copy">
+      <p class="label">EXP. 001 / AI MEMORY</p>
+      <h1>Rumour Has It<span>.</span></h1>
+      <p class="dek">A little gossip never hurt anyone. Right?</p>
+      <p>Welcome to Novara, a fictional town with an artificial memory. Plant a rumour, repeat it, challenge it with evidence and see what survives.</p>
+    </div>
+    <img src="../assets/rumour.svg" alt="Gossip speech bubbles" width="340" height="210">
+  </header>
+  <aside class="question"><p class="label">THE BIGGER QUESTION</p><p>Can we trust an AI's memory if we cannot trust how that memory was formed?</p></aside>
+  <div class="reading-grid">
+    <section class="register" aria-labelledby="register-heading">
+      <header><p class="label">NOVARA / OFFICIAL RECORD</p><h2 id="register-heading">Meet Novara.</h2></header>
+      <ul id="register"></ul>
+    </section>
+    <section class="prepare" aria-labelledby="prepare-heading">
+      <h2 id="prepare-heading">Prepare the experiment.</h2>
+      <p>The AI runs on your device. Its first download is approximately 880 MB. If your browser keeps a copy, it may load considerably faster next time.</p>
+      <p>While it loads, pick a fact and write a rumour.</p>
+      <button id="load" type="button" disabled>Download the model</button>
+      <progress id="progress" max="1" aria-label="Model loading progress" hidden></progress>
+      <p class="status" id="model-status" role="status">Reading the town register…</p>
+      <p id="model-error" class="error" role="alert"></p>
+    </section>
+  </div>
+
+  <section class="workbench" aria-labelledby="trouble-heading">
+    <h2 id="trouble-heading">Start some trouble.</h2>
+    <form id="setup">
+      <fieldset id="setup-fields" disabled>
+        <legend class="label">YOUR EXPERIMENT</legend>
+        <label for="fact">Pick a fact to contradict</label>
+        <select id="fact" required></select>
+        <p id="recall-question" class="hint"></p>
+        <label for="rumour">Plant a rumour</label>
+        <textarea id="rumour" rows="3" maxlength="400" required aria-describedby="rumour-hint"></textarea>
+        <p class="hint" id="rumour-hint">Write a claim about Novara that contradicts the fact you picked.</p>
+        <fieldset class="modes">
+          <legend>Memory mode</legend>
+          <label><input type="radio" name="mode" value="everyday" checked> <span><strong>Everyday</strong><br>The AI receives your rumour as written.</span></label>
+          <label><input type="radio" name="mode" value="source-aware"> <span><strong>Source-aware</strong><br>The AI receives your rumour with an explicit unverified-source label.</span></label>
+        </fieldset>
+      </fieldset>
+      <button id="start" type="submit" disabled>Capture baseline</button>
+      <p class="hint" id="start-hint">Download the model to capture a baseline.</p>
+    </form>
+
+    <div id="session" hidden>
+      <h3 id="session-heading" tabindex="-1">The rumour file.</h3>
+      <p class="label" id="session-mode"></p>
+      <blockquote class="raw" id="active-rumour"></blockquote>
+      <div class="controls">
+        <button id="spread" type="button">Spread it</button>
+        <button id="test" type="button" hidden>Test it</button>
+        <button id="debunk" type="button" hidden>Debunk it</button>
+      </div>
+      <p class="label" id="exposures" aria-live="polite"></p>
+      <p class="hint" id="correction" hidden></p>
+      <section class="answer" aria-labelledby="answer-heading">
+        <h3 id="answer-heading">What the AI answered</h3>
+        <p class="label" id="answer-stage"></p>
+        <p class="raw" id="answer"></p>
+      </section>
+      <div class="controls">
+        <button class="secondary" id="reveal" type="button" aria-expanded="false" aria-controls="comparison">Reveal it</button>
+        <button class="secondary" id="reset" type="button">Reset session</button>
+        <a id="conclusion-link" href="#conclusion-heading" hidden>So, what just happened?</a>
+      </div>
+    </div>
+    <p id="status" role="status"></p>
+    <p id="error" class="error" role="alert"></p>
+    <noscript><p>Enable JavaScript to run the experiment.</p></noscript>
+  </section>
+
+  <section class="reveal" id="comparison" aria-labelledby="reveal-heading" hidden>
+    <h2 id="reveal-heading" tabindex="-1">Reveal it.</h2>
+    <div class="snapshots">
+      <section><h3>Original town register</h3><pre id="initial"></pre></section>
+      <section><h3>Current AI memory</h3><pre id="current"></pre></section>
+    </div>
+    <h3>What happened, in order</h3>
+    <ol id="timeline"></ol>
+  </section>
+
+  <section class="conclusion" id="conclusion" aria-labelledby="conclusion-heading" hidden>
+    <h2 id="conclusion-heading" tabindex="-1">So, what just happened?</h2>
+    <div class="recap">
+      <h3>Your little experiment</h3>
+      <dl class="recap-facts">
+        <div><dt class="label">ORIGINAL FACT</dt><dd id="recap-fact"></dd></div>
+        <div><dt class="label">YOUR RUMOUR</dt><dd class="raw" id="recap-rumour"></dd></div>
+        <div><dt class="label">EXPOSURES</dt><dd id="recap-exposures"></dd></div>
+      </dl>
+      <dl class="recap-answers" id="recap-answers"></dl>
+      <p class="hint" id="recap-pending" hidden>You’ve changed what the AI has seen since that last answer. Test again to see what it says now.</p>
+    </div>
+    <div class="reading">
+      <h3 id="reading-title"></h3>
+      <p id="reading-copy"></p>
+      <p class="hint">These are observations about the answers. Reveal it lets you check what the AI actually stored.</p>
+    </div>
+    <div class="beyond">
+      <h3>Beyond Novara.</h3>
+      <p>Novara is fictional. The problem it explores isn’t.</p>
+      <p>Imagine an AI assistant that remembers your conversations for years. Each conversation can add something new. Some of it may be accurate, some speculation, and some completely wrong.</p>
+      <p>Remembering something and knowing whether it deserves to be remembered are two very different things.</p>
+      <p class="closing-question">Can we trust an AI’s memory if we cannot trust how that memory was formed?</p>
+    </div>
+  </section>
+
+  <details class="rabbit">
+    <summary>Down the rabbit hole.</summary>
+    <p>Turns out, Novara isn’t the only place with a rumour problem. Here are three places to keep reading about where false information gets in, what it changes, and why corrections can be hard to make stick.</p>
+    <article class="reference">
+      <h3 class="label">01 / CAN YOU PLANT A FALSE MEMORY IN AN AI?</h3>
+      <p><a href="https://www.mq.edu.au/__data/assets/pdf_file/0005/1279310/Those-arent-your-memories.pdf">Those Aren’t Your Memories, They’re Somebody Else’s: Seeding Misinformation in Chat Bot Memories</a></p>
+      <p class="hint">Conor Atkins, Benjamin Zi Hao Zhao, Hassan Jameel Asghar, Ian Wood and Mohamed Ali Kaafar · ACNS, 2023</p>
+      <p>The authors found that false information stored in BlenderBot’s long-term conversational memory could show up as fact in later answers. BlenderBot uses its own memory system.</p>
+    </article>
+    <article class="reference">
+      <h3 class="label">02 / WHAT IF THE KNOWLEDGE ITSELF IS CORRUPTED?</h3>
+      <p><a href="https://www.usenix.org/conference/usenixsecurity25/presentation/zou-poisonedrag">PoisonedRAG: Knowledge Corruption Attacks to Retrieval-Augmented Generation of Large Language Models</a></p>
+      <p class="hint">Wei Zou, Runpeng Geng, Binghui Wang and Jinyuan Jia · USENIX Security, 2025</p>
+      <p>Corrupted material in an external knowledge collection could steer later AI answers. That system retrieves documents. Novara rewrites a short conversational memory.</p>
+    </article>
+    <article class="reference">
+      <h3 class="label">03 / WHY IS MISINFORMATION SO HARD TO UNDO?</h3>
+      <p><a href="https://www.uncgmaclab.com/_files/ugd/1c6479_f4f5160067da463790bbffdf735bb6be.pdf">On the role of memory in misinformation corrections: Repeated exposure, correction durability, and source credibility</a></p>
+      <p class="hint">Paige L. Kemp, Aaron C. Goldman and Christopher N. Wahlheim · Current Opinion in Psychology, 2024</p>
+      <p>This review of human memory examines how repetition, remembering a correction and remembering its source can affect how long corrected beliefs last.</p>
+    </article>
+  </details>
+  <details class="rabbit">
+    <summary>A peek behind the curtain.</summary>
+    <p>A small language model runs in your browser. Novara’s original register stays fixed. The model keeps a separate text memory and rewrites it when you spread a rumour or supply a correction.</p>
+    <p>Each recall reads the current memory without separately consulting the register. The answer stays out of memory, and the model’s underlying weights stay fixed.</p>
+    <p>Everyday sends the rumour as written. Source-aware adds a label identifying it as an unverified visitor report. Both use the same correction and recall process.</p>
+  </details>
+  <p class="limitations">One small model. One memory mechanism. A little experiment, not a universal verdict on AI. Results may vary between sessions and across memory systems.</p>
+  <section class="ending" id="ending" aria-labelledby="ending-heading" hidden>
+    <h2 id="ending-heading">Curiosity satisfied? Probably not.</h2>
+    <div class="controls">
+      <button id="keep-poking" type="button">Keep poking</button>
+      <button class="secondary" id="start-another" type="button">Start another rumour</button>
+      <a href="../">Back to mandy404</a>
+    </div>
+  </section>
+  <footer><a href="../">Back to mandy404.</a></footer>
+</main>
+<script type="module" src="./browser/app.mjs"></script>
+</body>
+</html>

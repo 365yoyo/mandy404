@@ -1,0 +1,34 @@
+Rumour Has It — third-party acknowledgements
+
+Qwen2.5-1.5B-Instruct — Qwen.
+Copyright 2024 Alibaba Cloud.
+Upstream checkpoint and tokenizer repository:
+https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/tree/989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+Upstream license: Apache License, Version 2.0. See Apache-2.0.txt.
+https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/blob/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/LICENSE
+
+Qwen2.5-1.5B-Instruct-q4f32_1-MLC — converted and published by MLC AI.
+MLC identifies Qwen2.5-1.5B-Instruct as its base and q4f32_1 as the
+conversion format. Audited snapshot:
+https://huggingface.co/mlc-ai/Qwen2.5-1.5B-Instruct-q4f32_1-MLC/tree/a822ee410075710c9673005eafa017b90136b85d
+The snapshot has no separate license declaration or LICENSE / NOTICE file
+in its published tree. The exact conversion inputs, terms and notices for
+the converted files are pending publisher confirmation.
+
+WebLLM 0.2.89 — MLC AI and contributors.
+Copyright 2023-2026 WebLLM Team.
+License: Apache License, Version 2.0. See Apache-2.0.txt.
+WebLLM also lists its included OpenAI API protocol code under Apache 2.0.
+https://github.com/mlc-ai/web-llm/blob/v0.2.89/LICENSE
+The browser fetches this package from jsDelivr.
+
+Compiled WebGPU model library — published by MLC AI.
+Artifact: v0_2_87/base/Qwen2-1.5B-Instruct-q4f32_1_cs1k-webgpu.wasm
+https://github.com/mlc-ai/binary-mlc-llm-libs
+The exact binary revision, applicable license and linked-component notices
+are pending publisher confirmation.
+
+mandy404's static package does not include WebLLM, model weights, a tokenizer
+or a compiled model library. Visitors' browsers fetch these from upstream
+hosts. These acknowledgements credit the sources and do not assert a
+license for the converted model or the compiled model library.

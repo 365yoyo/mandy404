@@ -1,0 +1,104 @@
+:root {
+  --paper: #f3f0e7;
+  --ink: #242424;
+  --tomato: #e64b32;
+  --link: #b93723;
+  --question: #e8e4d9;
+  --yellow: #e7e88b;
+  --muted: #68645c;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); font: 16px/1.55 Arial, sans-serif; }
+main { max-width: 1040px; padding: 24px; margin: auto; }
+[hidden] { display: none !important; }
+a { color: var(--link); font-weight: bold; text-underline-offset: .18em; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+h1, h2, h3, .dek, .question > p:last-child, summary { font-family: Georgia, serif; }
+h1, h2, h3 { margin: 0; line-height: 1.07; }
+h1 { font-size: clamp(52px, 8vw, 96px); letter-spacing: -.06em; }
+h2 { font-size: clamp(32px, 4.4vw, 46px); letter-spacing: -.04em; }
+h3 { font-size: 24px; letter-spacing: -.02em; }
+h4 { margin: 0; font: bold 19px/1.2 Georgia, serif; }
+h1 span, .masthead a span { color: var(--tomato); }
+p { margin: 0 0 .8rem; }
+.label, .masthead { font: 12px/1.5 monospace; letter-spacing: .04em; }
+.masthead { border-block: 1px solid; display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; align-items: center; padding: 9px 0; }
+.masthead a { color: var(--ink); text-decoration: none; font: bold 22px/1 monospace; letter-spacing: -.08em; }
+.intro { border-bottom: 1px solid; display: grid; grid-template-columns: 1.25fr 1fr; gap: 32px; align-items: center; padding: 36px 0; }
+.intro img { display: block; width: 100%; height: auto; border: 1px solid; }
+.intro-copy { max-width: 37rem; }
+.dek { font-size: clamp(20px, 3vw, 28px); margin-top: 16px; font-style: italic; }
+.question { background: var(--question); border-left: 4px solid var(--tomato); padding: 18px 20px; margin: 24px 0 36px; }
+.question > p:last-child { font-size: clamp(21px, 3vw, 29px); line-height: 1.24; margin: 0; }
+.reading-grid { display: grid; grid-template-columns: 1.25fr 1fr; align-items: start; gap: 24px; }
+.register, .prepare, .workbench, .reveal, .rabbit { border: 1px solid var(--ink); min-width: 0; }
+.register header { background: var(--yellow); padding: 17px 20px; }
+.register header p { margin-bottom: 4px; }
+.register ul { margin: 0; padding: 0; list-style: none; }
+.register li { padding: 10px 20px; border-top: 1px solid var(--ink); }
+.prepare, .workbench, .reveal, .rabbit { padding: 20px; }
+.prepare h2, .workbench h2, .reveal h2 { margin-bottom: 14px; }
+.workbench, .reveal, .rabbit { margin-top: 24px; }
+fieldset { border: 0; min-width: 0; margin: 0; padding: 0; }
+label, legend { font-weight: bold; }
+label[for] { display: block; margin: 12px 0 5px; }
+select, textarea { width: 100%; max-width: 42rem; font: inherit; background: var(--paper); color: var(--ink); padding: 9px; border: 1px solid var(--ink); border-radius: 0; }
+textarea { display: block; resize: vertical; }
+.modes { margin-block: 16px; }
+.modes label { display: inline-flex; align-items: baseline; gap: 9px; max-width: 27rem; padding: 5px 14px 5px 0; font-weight: normal; }
+.modes input { accent-color: var(--link); }
+button { min-height: 44px; color: var(--paper); background: var(--ink); border: 1px solid var(--ink); border-radius: 0; padding: 7px 14px; font: bold 15px/1.3 Arial, sans-serif; cursor: pointer; }
+button.secondary { background: transparent; color: var(--ink); }
+button:hover:not(:disabled) { background: var(--link); border-color: var(--link); color: white; }
+button:disabled { opacity: .55; cursor: default; }
+progress { width: 100%; display: block; margin: 12px 0; accent-color: var(--link); }
+.status, .hint { font-size: 14px; color: var(--muted); margin: .5rem 0; }
+.error { color: var(--link); font-weight: bold; overflow-wrap: anywhere; }
+.error:empty, #status:empty { margin: 0; }
+.controls { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+.raw, pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+blockquote { margin: 0 0 12px; }
+.answer { background: var(--yellow); padding: 16px; margin: 14px 0; border: 1px solid; }
+.answer h3 { margin-bottom: 8px; }
+.answer p:last-child { margin: 0; }
+.snapshots { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+.snapshots section { min-width: 0; }
+pre { margin: 8px 0 0; padding: 12px; background: var(--question); font: 14px/1.5 monospace; }
+#timeline { margin: 12px 0 0; padding-left: 24px; }
+#timeline li { border-top: 1px solid; padding-block: 12px; }
+#timeline li + li { margin-top: 5px; }
+#timeline .label { margin-top: 10px; margin-bottom: 0; }
+#timeline .raw { margin-bottom: 0; }
+.rabbit summary { cursor: pointer; font-weight: bold; font-size: 27px; }
+.rabbit[open] summary { margin-bottom: 12px; }
+footer { margin-top: 24px; padding-block: 16px; border-top: 1px solid; }
+@media (max-width: 650px) {
+  main { padding: 16px; }
+  .intro, .reading-grid, .snapshots { grid-template-columns: minmax(0, 1fr); }
+  .intro { padding: 24px 0; gap: 14px; }
+  .prepare, .workbench, .reveal, .rabbit { padding: 16px; }
+}
+
+.conclusion, .ending {
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 3px solid var(--tomato);
+}
+.conclusion h2 { margin-bottom: 16px; }
+.recap { background: var(--yellow); border: 1px solid var(--ink); padding: clamp(14px, 3vw, 24px); }
+.recap dl { margin: 0; }
+.recap-facts { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px 20px; padding-block: 14px; }
+.recap dd { margin: 4px 0 0; overflow-wrap: anywhere; }
+.recap dt { font-weight: bold; }
+.recap-answers > div { border-top: 1px solid var(--ink); padding-block: 10px; }
+.recap-answers > div:last-child { padding-bottom: 0; }
+.reading, .beyond { max-width: 43rem; margin-top: 23px; }
+.reading h3, .beyond h3 { margin-bottom: 8px; }
+.closing-question { font: bold clamp(21px, 3vw, 28px)/1.25 Georgia, serif; margin-bottom: 0; }
+.reference { border-top: 1px solid; margin-top: 14px; padding-top: 14px; }
+.reference h3 { margin-bottom: 6px; }
+.reference p:last-child { margin-bottom: 0; }
+.limitations { color: var(--muted); font-size: 14px; margin-top: 18px; max-width: 45rem; }
+.ending .controls, #session .controls { align-items: center; }
+.ending:not([hidden]) + footer { display: none; }
+@media (max-width: 650px) { .recap-facts { grid-template-columns: 1fr; } }
