@@ -34,11 +34,11 @@
   </header>
   <aside class="question"><p class="label">THE BIGGER QUESTION</p><p>Can we trust an AI's memory if we cannot trust how that memory was formed?</p></aside>
   <nav class="edition-picker" aria-label="Choose how to play">
-    <div class="controls">
+    <div class="edition-buttons">
       <button id="play-live" type="button" aria-controls="live-experience" aria-expanded="false">Play it live (laptop only)</button>
-      <a class="action-link" href="./replay/">Play on mobile</a>
+      <a class="action-link" href="./replay/">Explore the experiment (mobile friendly)</a>
     </div>
-    <p class="hint">Live AI powered by Qwen2.5. Mobile experience based on 30 actual experimental runs.</p>
+    <p class="hint">Powered by Qwen2.5.</p>
   </nav>
 
   <div id="live-experience" hidden>
@@ -56,7 +56,7 @@
       <progress id="progress" max="1" aria-label="Model loading progress" hidden></progress>
       <p class="status" id="model-status" role="status">Reading the town register…</p>
       <p id="model-error" class="error" role="alert"></p>
-      <p id="mobile-fallback" hidden><a href="./replay/">Play on mobile instead</a></p>
+      <p id="mobile-fallback" hidden><a href="./replay/">Explore the recorded experiment instead</a></p>
     </section>
   </div>
 

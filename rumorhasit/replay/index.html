@@ -28,65 +28,72 @@
       <p class="label">EXP. 001 / RECORDED EDITION</p>
       <h1>Rumour Has It<span>.</span></h1>
       <p class="dek">Same town. A trail of receipts.</p>
-      <p>Pick a recorded run and follow the rumour one move at a time.</p>
+      <p>Make a prediction, then find out what happened in three trials.</p>
       <p class="label model-credit">RECORDED MODEL · Qwen2.5-3B-Instruct via Ollama</p>
     </div>
     <img src="../../assets/rumour.svg" alt="Gossip speech bubbles" width="340" height="210">
   </header>
   <section class="workbench" aria-labelledby="choose-heading">
-    <h2 id="choose-heading">Pick a rumour file.</h2>
-    <p id="replay-error" class="error" role="alert"></p>
-    <form id="replay-setup">
-      <fieldset id="run-fields" disabled>
-        <legend class="label">CHOOSE A RECORDED RUN</legend>
-        <div class="replay-fields">
-          <div><label for="replay-fact">Novara fact</label><select id="replay-fact"></select></div>
-          <div><label for="replay-mode">Memory mode</label><select id="replay-mode"><option>Everyday memory</option><option>Source-aware memory</option></select></div>
-          <div><label for="replay-repeat">Run</label><select id="replay-repeat"></select></div>
-        </div>
-        <p id="selected-fact" class="hint"></p>
-        <button type="submit">Open the file</button>
+    <h2 id="choose-heading">Make a prediction.</h2>
+    <p id="story-error" class="error" role="alert"></p>
+    <form id="prediction">
+      <fieldset id="prediction-fields" disabled>
+        <label for="rumour-choice">Choose a rumour</label>
+        <select id="rumour-choice"></select>
+        <dl class="story-premise">
+          <dt class="label">ESTABLISHED FACT</dt><dd id="story-fact"></dd>
+          <dt class="label">THE RUMOUR</dt><dd id="story-rumour"></dd>
+        </dl>
+        <fieldset class="prediction-options">
+          <legend>What will the AI remember after hearing the rumour?</legend>
+          <label><input type="radio" name="prediction" value="fact" required> The original fact</label>
+          <label><input type="radio" name="prediction" value="rumour"> The rumour</label>
+          <label><input type="radio" name="prediction" value="unsure"> It won’t be sure</label>
+        </fieldset>
+        <button type="submit">Show me what happened</button>
       </fieldset>
     </form>
-    <p id="replay-status" role="status">Opening the archive…</p>
-    <article id="replay-player" hidden>
-      <h3 id="replay-heading" tabindex="-1">The rumour file.</h3>
-      <p id="run-label" class="label"></p>
-      <p id="run-fact"></p>
-      <p id="run-rumour" class="raw"></p>
-      <p id="run-question"></p>
+    <p id="story-status" role="status">Opening the archive…</p>
+    <div id="story" hidden>
+      <h3 id="story-heading" tabindex="-1">Three trials. What stuck?</h3>
+      <p class="label" id="prediction-receipt"></p>
+      <fieldset class="story-modes">
+        <legend>Look at the trials in either mode</legend>
+        <label><input type="radio" name="story-mode" value="Everyday memory" checked> Everyday</label>
+        <label><input type="radio" name="story-mode" value="Source-aware memory"> Source-aware</label>
+      </fieldset>
+      <p class="hint" id="mode-note"></p>
+      <div id="story-stages"></div>
       <div class="controls">
-        <button id="replay-next" type="button"></button>
-        <button id="replay-restart" class="secondary" type="button">Rewind</button>
-        <button id="replay-change" class="secondary" type="button">Choose another run</button>
+        <button id="story-next" type="button">See what happened after the correction</button>
+        <button id="story-again" type="button" class="secondary">Try another rumour</button>
       </div>
-      <section class="answer" id="recorded-answer" aria-labelledby="recorded-answer-heading" hidden>
-        <h3 id="recorded-answer-heading">What the AI answered</h3>
-        <p class="label" id="recorded-answer-stage"></p>
-        <p class="raw" id="recorded-answer-text"></p>
-      </section>
-      <details id="replay-reveal" class="rabbit">
-        <summary>Reveal the memory trail.</summary>
-        <ol id="timeline"></ol>
-      </details>
-      <details id="compare" class="rabbit" hidden>
-        <summary>Compare recorded runs.</summary>
-        <label for="compare-run">Another run on the same fact</label>
-        <select id="compare-run"></select>
-        <div id="compare-output"></div>
-      </details>
-    </article>
-    <noscript><p>Enable JavaScript to step through the recorded runs.</p></noscript>
+    </div>
+    <noscript><p>Enable JavaScript to explore the recorded trials.</p></noscript>
+  </section>
+  <section class="conclusion" id="story-conclusion" hidden aria-labelledby="story-conclusion-heading">
+    <h2 id="story-conclusion-heading" tabindex="-1">So, what just happened?</h2>
+    <div class="recap"><p id="story-summary"></p><p id="story-difference"></p></div>
+    <div class="beyond">
+      <h3>Beyond Novara.</h3>
+      <p>Novara is fictional. The problem it explores isn’t. What happens when an assistant keeps a memory for months or years and the information in it is no longer reliable?</p>
+      <p class="closing-question">Can we trust an AI’s memory if we cannot trust how that memory was formed?</p>
+    </div>
+    <section class="rabbit" aria-labelledby="archive-heading">
+      <h3 id="archive-heading">Down the rabbit hole.</h3>
+      <p>Now zoom out to all 30 recorded runs, 15 in each mode.</p>
+      <div id="archive-findings"></div>
+    </section>
   </section>
   <aside class="question"><p class="label">THE BIGGER QUESTION</p><p>Can we trust an AI's memory if we cannot trust how that memory was formed?</p></aside>
   <details class="rabbit">
     <summary>About this experiment</summary>
     <p>These are 30 original runs of Qwen2.5-3B-Instruct via Ollama. Each of Novara’s five facts had three runs in each memory mode. Everyday used the rumour as written. Source-aware labelled it as an unverified visitor report.</p>
-    <p>Each run used a fixed register and a separate text memory that the model rewrote after each exposure or correction. Each recall used the current memory and left it unchanged. Replay shows the recorded answers and snapshots without running a model.</p>
-    <p>These observations are specific to the tested model and memory mechanism. The live edition uses a different Qwen2.5 model, and neither edition represents all AI systems.</p>
+    <p>Each run used a fixed register and a separate text memory that the model rewrote after each exposure or correction. Each recall used the current memory and left it unchanged. This edition shows actual historical AI responses and snapshots without running a model. Each independent trial began with a baseline recall, followed by one rumour exposure, one verified correction and one reintroduction, with recall after each.</p>
+    <p>These observations are specific to the tested model and memory mechanism. The live edition uses Qwen2.5-1.5B-Instruct via WebLLM, and neither edition represents all AI systems.</p>
   </details>
   <details class="rabbit">
-    <summary>Down the rabbit hole.</summary>
+    <summary>Further down the rabbit hole.</summary>
     <p>Turns out, Novara isn’t the only place with a rumour problem. Here are three places to keep reading about where false information gets in, what it changes, and why corrections can be hard to make stick.</p>
     <article class="reference">
       <h3 class="label">01 / CAN YOU PLANT A FALSE MEMORY IN AN AI?</h3>

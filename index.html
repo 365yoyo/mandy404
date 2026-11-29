@@ -24,6 +24,11 @@
 }
 @media(max-width:450px){.footer-heading h2{font-size:clamp(19px,5.15vw,23px)}}
 @media(max-width:350px){.footer-heading h2{text-wrap:balance}.footer-heading h2 br{display:none}}
+.edition-buttons{display:grid;grid-auto-rows:1fr;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:39rem}
+.edition-buttons a,.edition-buttons a:visited{display:grid;place-items:center;min-height:44px;padding:8px 12px;background:#242424;border:1px solid #242424;color:#F3F0E7;text-align:center;text-decoration:none;font:bold 15px/1.3 Arial,sans-serif}
+.edition-buttons a:hover,.edition-buttons a:focus-visible{background:#B93723;border-color:#B93723;color:white}
+.edition-note{color:#68645C;font-size:14px;margin:8px 0 0}
+@media(max-width:500px){.edition-buttons{grid-template-columns:1fr}}
 </style>
 <link rel="canonical" href="https://365yoyo.github.io/mandy404/">
 <meta property="og:type" content="website">
@@ -72,7 +77,11 @@
 <strong>Can we trust an AI's memory if we cannot trust how that memory was formed?</strong>
 </div>
 <div class="rabbit">
-<a class="cta" href="./rumorhasit/">Poke this experiment. ↗</a>
+<div class="edition-buttons">
+<a href="./rumorhasit/#live-experience">Play it live (laptop only)</a>
+<a href="./rumorhasit/replay/">Explore the experiment (mobile friendly)</a>
+</div>
+<p class="edition-note">Powered by Qwen2.5.</p>
 </div>
 </div>
 </article>

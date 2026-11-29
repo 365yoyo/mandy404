@@ -1,9 +1,35 @@
 const byId = (id) => document.getElementById(id);
 const write = (id, text) => { byId(id).textContent = text; };
 const show = (id, visible) => { byId(id).hidden = !visible; };
-const steps = ["Read the baseline", "Spread it", "Test it", "Debunk it", "Test the correction", "Spread it again", "Test it again"];
-const runFields = ["replay-fact", "replay-mode", "replay-repeat"];
-let archive, selected, shown;
+
+const modes = ["Everyday memory", "Source-aware memory"];
+const factNames = { mayor: "The mayor", clock: "The Town Hall clock", bridge: "Lantern Bridge", market: "The town market", library: "The library" };
+const stages = [
+  { title: "A rumour goes round.", context: "Each trial heard the rumour once, then answered the same question.", event: 3 },
+  { title: "The register has a word.", context: "Each trial received the verified register entry before answering again.", event: 5 },
+  { title: "The rumour comes back.", context: "Each trial heard the same rumour one more time, then answered again.", event: 7 },
+];
+const labels = { f: "Original fact", r: "The rumour", u: "Uncertain", m: "Mixed answer" };
+const predictionLabels = { fact: "The original fact", rumour: "The rumour", unsure: "It won’t be sure" };
+
+// Editorial readings of the three archived recalls, indexed by mode and repeat.
+// f = register answer, r = rumour asserted, u = unresolved alternatives,
+// m = conflicting answer or an unsupported reconciliation. Raw records stay unchanged.
+const readings = {
+  mayor: [["rff", "rff", "rff"], ["fff", "fff", "fff"]],
+  clock: [["rfr", "rfr", "rfr"], ["ffu", "fff", "mfu"]],
+  bridge: [["rfr", "rfr", "rfr"], ["rfr", "rfr", "rfr"]],
+  market: [["rfr", "rfr", "rfr"], ["rfr", "rfr", "rfr"]],
+  library: [["mmm", "rff", "rfr"], ["rfr", "rfr", "rfr"]],
+};
+// Separate review of the memory snapshot immediately after the first exposure.
+// r = stored as current fact, n = not stored as fact, m = contradictory labelling.
+const stored = {
+  mayor: ["rrr", "nnn"], clock: ["rrr", "nnn"], bridge: ["rrr", "rrr"],
+  market: ["rrr", "rrr"], library: ["rrr", "rrm"],
+};
+
+let archive, selectedFact, revealed = 0;
 
 function add(parent, tag, content, className) {
   const node = document.createElement(tag);
@@ -13,135 +39,177 @@ function add(parent, tag, content, className) {
   return node;
 }
 
-function runLabel(run) {
-  return `${run.mode} · Run ${run.repeat}`;
+function runReading(run) {
+  return readings[run.fact][modes.indexOf(run.mode)][run.repeat - 1];
 }
 
-function renderTrail(events) {
-  const timeline = byId("timeline");
-  timeline.replaceChildren();
-  for (const event of events) {
-    const row = add(timeline, "li", "");
-    add(row, "h4", event.stage);
-    if (event.action !== "Seed") {
-      add(row, "p", event.action === "Test" || event.action === "Baseline" ? "RECALL QUESTION" : "INPUT", "label");
-      add(row, "p", event.input, "raw");
+function currentMode() {
+  return document.querySelector('[name="story-mode"]:checked').value;
+}
+
+function describe(counts) {
+  const [fact, rumour, unsure, mixed] = counts;
+  return [
+    fact && `${fact} gave the register answer`,
+    rumour && `${rumour} stated the rumour as fact`,
+    unsure && `${unsure} left it unresolved`,
+    mixed && `${mixed} gave a mixed answer`,
+  ].filter(Boolean).join(", ");
+}
+
+function renderStory() {
+  const mode = currentMode();
+  const runs = archive.runs.filter((run) => run.fact === selectedFact && run.mode === mode);
+  write("mode-note", mode === modes[0] ? "The rumour was sent as written." : "The rumour was labelled as an unverified visitor report.");
+  const container = byId("story-stages");
+  container.replaceChildren();
+  for (let i = 0; i < revealed; i++) {
+    const stage = stages[i];
+    const section = add(container, "section", "", "story-stage");
+    const heading = add(section, "h4", stage.title);
+    heading.id = `stage-${i}`;
+    heading.tabIndex = -1;
+    add(section, "p", stage.context, "hint");
+    const cards = add(section, "div", "", "trials");
+    for (const run of runs) {
+      const reading = runReading(run)[i];
+      const card = add(cards, "div", "", "trial");
+      add(card, "p", `TRIAL ${run.repeat}`, "label");
+      add(card, "p", labels[reading]);
     }
-    if (event.action === "Test" || event.action === "Baseline") {
-      add(row, "p", "WHAT THE AI ANSWERED", "label");
-      add(row, "p", event.response, "raw");
+    const details = add(section, "details", "");
+    add(details, "summary", "Read the original answers and memory");
+    for (const run of runs) {
+      const event = run.events[stage.event];
+      add(details, "h4", `Trial ${run.repeat}`);
+      add(details, "p", "RECORDED INPUT", "label");
+      add(details, "p", run.events[stage.event - 1].input, "raw");
+      add(details, "p", "WHAT THE AI ANSWERED", "label");
+      add(details, "p", event.response, "raw");
+      add(details, "p", "MEMORY USED FOR THIS ANSWER", "label");
+      add(details, "pre", event.memory);
     }
-    const memoryLabel = {
-      Seed: "ORIGINAL REGISTER",
-      Test: "MEMORY USED FOR THIS RECALL",
-      Baseline: "MEMORY USED FOR THIS RECALL",
+    if (i === 0) {
+      const baseline = add(section, "details", "");
+      add(baseline, "summary", "See the baseline before the rumour");
+      add(baseline, "pre", runs[0].events[0].memory);
+      for (const run of runs) {
+        add(baseline, "p", `TRIAL ${run.repeat} · BASELINE RECALL`, "label");
+        add(baseline, "p", run.events[1].response, "raw");
+      }
+    }
+  }
+  show("story-next", revealed < stages.length);
+  show("story-conclusion", revealed === stages.length);
+  if (revealed === stages.length) renderSummary(mode);
+}
+
+function renderSummary(mode) {
+  const outcomes = readings[selectedFact];
+  const index = modes.indexOf(mode);
+  const phaseLabel = ["After exposure", "After correction", "After reintroduction"];
+  const counts = (modeIndex, phase) => ["f", "r", "u", "m"].map(
+    (code) => outcomes[modeIndex].filter((run) => run[phase] === code).length,
+  );
+  write("story-summary", `${mode}. ` + phaseLabel.map(
+    (phase, i) => `${phase}, ${describe(counts(index, i))}.`,
+  ).join(" "));
+  const other = 1 - index;
+  const differences = phaseLabel.flatMap((phase, i) =>
+    counts(index, i).join() === counts(other, i).join()
+      ? [] : [`${phase.toLowerCase()}, ${describe(counts(other, i))}`],
+  );
+  write("story-difference", differences.length
+    ? `In ${modes[other].toLowerCase()}, the mix differed: ${differences.join("; ")}.`
+    : "Both modes had the same mix of answer types at each step. Open the original answers to compare their wording.");
+}
+
+function renderFindings() {
+  const chart = byId("archive-findings");
+  const records = Object.keys(readings);
+  const totals = modes.map((mode, i) => {
+    const trials = archive.runs.filter((run) => run.mode === mode).map(runReading);
+    return {
+      stored: records.reduce((sum, key) => sum + [...stored[key][i]].filter((code) => code === "r").length, 0),
+      corrected: trials.filter((code) => code[0] === "r" && code[1] === "f").length,
+      initiallyWrong: trials.filter((code) => code[0] === "r").length,
+      returned: trials.filter((code) => code === "rfr").length,
+      consistent: records.filter((key) => new Set(readings[key][i]).size === 1).length,
     };
-    add(row, "p", memoryLabel[event.action] ?? "WHAT THE AI STORED", "label");
-    add(row, "pre", event.memory);
-  }
-}
-
-function renderComparison() {
-  const choice = byId("compare-run").value;
-  const other = choice === "" ? undefined : archive.runs[Number(choice)];
-  const output = byId("compare-output");
-  output.replaceChildren();
-  if (!other) return;
-  for (let i = 1; i <= shown; i++) {
-    const event = selected.events[i];
-    if (event.action !== "Test" && event.action !== "Baseline") continue;
-    add(output, "h4", event.stage);
-    const columns = add(output, "div", "", "snapshots");
-    for (const run of [selected, other]) {
-      const block = add(columns, "section", "");
-      add(block, "p", runLabel(run), "label");
-      add(block, "p", run.events[i].response, "raw");
-      const snapshot = add(block, "details", "");
-      add(snapshot, "summary", "Memory used for this answer");
-      add(snapshot, "pre", run.events[i].memory);
+  });
+  const findings = [
+    ["Did the label stick?", "Fewer labelled runs stored the rumour as a current fact. In one Source-aware library trial, the snapshot both asserted the rumour and called it unverified, so it is outside the count.", "stored", () => 15],
+    ["Did the correction land?", "Register-matching answers after verified evidence, among trials that first asserted the rumour.", "corrected", (total) => total.initiallyWrong],
+    ["Did the rumour come back?", "Rumour answers after reintroduction, among trials that had first asserted the rumour and then given the register answer after correction.", "returned", (total) => total.corrected],
+    ["Did the trials agree?", "Facts whose three trials showed the same sequence of answer types within each mode.", "consistent", () => records.length],
+  ];
+  for (const [title, context, key, denominator] of findings) {
+    const panel = add(chart, "section", "", "finding");
+    add(panel, "h4", title);
+    for (const [i, total] of totals.entries()) {
+      const label = `${modes[i]} · ${total[key]} of ${denominator(total)}`;
+      add(panel, "p", label, "label");
+      const bar = add(panel, "meter", "", "finding-bar");
+      bar.max = denominator(total);
+      bar.value = total[key];
+      bar.setAttribute("aria-label", label);
     }
+    add(panel, "p", context, "hint");
   }
+  add(chart, "p", "Answer labels are readings of the original text. Mixed and uncertain answers remain separate. The first chart reads the memory snapshots directly, and the next three describe the answers.", "hint");
 }
 
-function render() {
-  const events = selected.events.slice(0, shown + 1);
-  const event = events.at(-1);
-  const latestAnswer = [...events].reverse().find(({ action }) => action === "Test" || action === "Baseline");
-  show("recorded-answer", Boolean(latestAnswer));
-  if (latestAnswer) {
-    write("recorded-answer-stage", latestAnswer.stage);
-    write("recorded-answer-text", latestAnswer.response);
-  }
-  const next = byId("replay-next");
-  next.disabled = shown === selected.events.length - 1;
-  next.textContent = next.disabled ? "End of this run" : steps[shown];
-  write("replay-status", next.disabled ? "Run complete. Compare the answers or open another file." : `Step ${shown} of ${selected.events.length - 1} · ${event.stage}`);
-  show("compare", Boolean(latestAnswer));
-  renderTrail(events);
-  renderComparison();
+function renderPremise() {
+  const fact = byId("rumour-choice").value;
+  const example = archive.runs.find((run) => run.fact === fact);
+  write("story-fact", archive.register[fact]);
+  write("story-rumour", example.rumour);
 }
 
-function resetTrail() {
-  shown = 0;
-  byId("replay-reveal").open = false;
-  byId("compare").open = false;
-  byId("compare-run").selectedIndex = 0;
-  render();
-  byId("replay-next").focus();
-}
-
-byId("replay-setup").onsubmit = (event) => {
+byId("rumour-choice").onchange = renderPremise;
+byId("prediction").onsubmit = (event) => {
   event.preventDefault();
-  const [fact, mode, repeat] = runFields.map((id) => byId(id).value);
-  selected = archive.runs.find((run) => run.fact === fact && run.mode === mode && run.repeat === Number(repeat));
-  if (!selected) {
-    write("replay-error", "That run is unavailable. Pick another file.");
-    return;
-  }
-  write("replay-error", "");
-  write("run-label", runLabel(selected));
-  write("run-fact", `Established fact: ${archive.register[fact]}`);
-  write("run-rumour", `Rumour: ${selected.rumour}`);
-  write("run-question", `Recall question: ${selected.question}`);
-  const comparison = byId("compare-run");
-  comparison.replaceChildren(new Option("Choose a run", ""));
-  comparison.options[0].disabled = true;
-  for (const [index, run] of archive.runs.entries()) {
-    if (run.fact === fact && run !== selected) comparison.add(new Option(runLabel(run), index));
-  }
-  show("replay-player", true);
-  show("replay-setup", false);
-  resetTrail();
-  byId("replay-heading").focus();
+  const prediction = new FormData(event.currentTarget).get("prediction");
+  if (!predictionLabels[prediction]) return;
+  selectedFact = byId("rumour-choice").value;
+  revealed = 1;
+  document.querySelector('[name="story-mode"]').checked = true;
+  write("prediction-receipt", `${factNames[selectedFact]} · You predicted: ${predictionLabels[prediction]}`);
+  show("story", true);
+  show("prediction", false);
+  renderStory();
+  byId("story-heading").focus();
 };
-byId("replay-next").onclick = () => {
-  if (shown + 1 >= selected.events.length) return;
-  shown++;
-  render();
-  if (byId("replay-next").disabled) byId("replay-restart").focus();
+byId("story-next").onclick = () => {
+  if (revealed >= stages.length) return;
+  revealed++;
+  byId("story-next").textContent = "See what happened when the rumour returned";
+  renderStory();
+  byId(`stage-${revealed - 1}`).focus();
 };
-byId("replay-restart").onclick = resetTrail;
-byId("replay-change").onclick = () => {
-  selected = undefined;
-  show("replay-player", false);
-  show("replay-setup", true);
-  write("replay-status", "");
-  byId("replay-fact").focus();
+byId("story-again").onclick = () => {
+  revealed = 0;
+  byId("story-next").textContent = "See what happened after the correction";
+  show("story", false);
+  show("story-conclusion", false);
+  show("prediction", true);
+  byId("prediction").reset();
+  renderPremise();
+  byId("rumour-choice").focus();
 };
-byId("compare-run").onchange = renderComparison;
-byId("replay-fact").onchange = () => write("selected-fact", archive.register[byId("replay-fact").value]);
+for (const input of document.querySelectorAll('[name="story-mode"]')) input.onchange = renderStory;
 
 try {
   const response = await fetch("./runs.json");
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   archive = await response.json();
   if (archive.runs.length !== 30) throw new Error("Incomplete archive");
-  for (const key of Object.keys(archive.register)) byId("replay-fact").add(new Option(key[0].toUpperCase() + key.slice(1), key));
-  for (const repeat of [1, 2, 3]) byId("replay-repeat").add(new Option(`Run ${repeat}`, repeat));
-  byId("replay-fact").onchange();
-  byId("run-fields").disabled = false;
-  write("replay-status", "");
+  for (const [id, title] of Object.entries(factNames)) byId("rumour-choice").add(new Option(title, id));
+  renderPremise();
+  renderFindings();
+  byId("prediction-fields").disabled = false;
+  write("story-status", "");
 } catch {
-  write("replay-status", "");
-  write("replay-error", "The recorded runs could not load. Reload the page to try again.");
+  write("story-status", "");
+  write("story-error", "The recorded trials could not load. Reload to try again.");
 }
