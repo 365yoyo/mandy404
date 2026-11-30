@@ -30,10 +30,10 @@ p { margin: 0 0 12px; }
 .dek { font-size: clamp(20px, 3vw, 28px); line-height: 1.2; font-style: italic; }
 .button, button { display: inline-block; min-height: 44px; padding: 10px 15px; border: 1px solid var(--ink); border-radius: 0; color: var(--paper); background: var(--ink); text-decoration: none; font: bold 15px/1.4 Arial,sans-serif; cursor: pointer; }
 .button:hover, button:hover { background: var(--link); color: white; }
-.research-hook { border-block: 1px solid; padding: 15px 0; display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 28px; }
-.hook-number { padding: 12px; background: var(--yellow); border: 1px solid; }
-.hook-number p { margin: 0; }
-.stat { font: bold clamp(44px, 9vw, 85px)/1 Georgia, serif; letter-spacing: -.07em; }
+.research-hook { border-block: 1px solid; padding: clamp(16px, 3vw, 24px) 0; margin-bottom: 28px; }
+.research-hook > .label { display: inline-block; background: var(--yellow); border: 1px solid; padding: 2px 7px; margin-bottom: 10px; }
+.research-hook h2 { max-width: 28ch; font-size: clamp(27px, 4vw, 42px); }
+.research-hook p:not(.label) { max-width: 66ch; }
 .research-hook .source { margin-bottom: 0; }
 .game { border: 1px solid; scroll-margin-top: 14px; }
 .game-heading { background: var(--sage); border-bottom: 1px solid; padding: 14px; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 4px 16px; }
@@ -92,8 +92,6 @@ footer { border-top: 1px solid; margin-top: 24px; padding-block: 14px; }
 @media (min-width: 620px) {
   main { padding: 24px; }
   .intro { grid-template-columns: 1fr .8fr; align-items: center; padding: 36px 0; gap: 30px;}
-  .research-hook { grid-template-columns: auto 1fr; gap: 22px; align-items: start; }
-  .hook-number { padding: 12px 18px; }
   .market-board { grid-template-columns: minmax(165px, .65fr) minmax(0, 2fr); }
   .inventory { border-bottom: 0; border-right: 1px solid; }
   .price-tag { grid-template-columns: 1fr; }
