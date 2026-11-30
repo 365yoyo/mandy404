@@ -140,3 +140,23 @@ footer { margin-top: 24px; padding-block: 16px; border-top: 1px solid; }
 .finding-bar { display: block; width: min(100%,24rem); height: 10px; margin: 2px 0 8px; accent-color: var(--link); }
 #story-summary:last-child, #story-difference:last-child { margin-bottom: 0; }
 @media(max-width:500px){.edition-buttons{grid-template-columns:1fr}}
+
+.research-hook {
+  border-block: 1px solid var(--ink);
+  padding: clamp(16px, 3vw, 24px) 0;
+  margin: 24px 0;
+}
+.research-hook > .label {
+  display: inline-block;
+  background: var(--yellow);
+  border: 1px solid var(--ink);
+  padding: 2px 7px;
+  margin-bottom: 10px;
+}
+.research-hook h2 {
+  max-width: 28ch;
+  margin-bottom: 12px;
+  font-size: clamp(27px, 4vw, 42px);
+}
+.research-hook p:not(.label) { max-width: 66ch; }
+.research-hook-source { font: 12px/1.5 monospace; margin-bottom: 0; }
