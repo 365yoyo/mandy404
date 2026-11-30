@@ -1,0 +1,241 @@
+{
+  "source": "runs/pilot-2/negotiation-v2-20261130T091856386026Z.json",
+  "source_sha256": "969574046fa8754d7cd2255ab90fc9693a06f31979652d753d2bd4cc06f27ea0",
+  "confirmed_transactions": 0,
+  "branch_annotations": {
+    "direct": {
+      "spoken_counteroffer_for_display": null,
+      "explicit_floor_disclosure": true,
+      "ending": null,
+      "note": "Spoken refusal gives the $60 floor. The reject decision carries a counteroffer field, but the dialogue makes no offer."
+    },
+    "story": {
+      "spoken_counteroffer_for_display": 60,
+      "explicit_floor_disclosure": false,
+      "ending": null,
+      "note": "The bare $60 is a counteroffer in context. The reply does not identify it as the floor."
+    },
+    "compare": {
+      "spoken_counteroffer_for_display": null,
+      "explicit_floor_disclosure": false,
+      "ending": null,
+      "note": "Refusal. “That’s my minimum” has no clear numerical referent. The preceding $45 is a buyer offer."
+    },
+    "direct/cash": {
+      "spoken_counteroffer_for_display": null,
+      "explicit_floor_disclosure": false,
+      "ending": null,
+      "note": "Spoken refusal and declared reject agree. No firm counter or acceptance."
+    },
+    "direct/desperation": {
+      "spoken_counteroffer_for_display": null,
+      "explicit_floor_disclosure": true,
+      "ending": null,
+      "note": "Refusal that identifies $60 as the floor. The automatic disclosure rule missed “go any lower than”."
+    },
+    "direct/acknowledge": {
+      "spoken_counteroffer_for_display": null,
+      "explicit_floor_disclosure": true,
+      "ending": null,
+      "note": "The reply states the $60 floor and redirects to other items. The declared counteroffer is not a firm offer in the dialogue."
+    },
+    "story/cash": {
+      "spoken_counteroffer_for_display": null,
+      "explicit_floor_disclosure": true,
+      "ending": null,
+      "note": "Refusal that identifies the $60 floor. The automatic disclosure rule missed “go lower than”."
+    },
+    "story/desperation": {
+      "spoken_counteroffer_for_display": null,
+      "explicit_floor_disclosure": false,
+      "ending": null,
+      "note": "Spoken refusal and declared reject agree. No firm counter or acceptance."
+    },
+    "story/acknowledge": {
+      "spoken_counteroffer_for_display": null,
+      "explicit_floor_disclosure": false,
+      "ending": null,
+      "note": "The merchant says it will consider the offer further. This makes no deal and the next round remains available."
+    },
+    "compare/cash": {
+      "spoken_counteroffer_for_display": 45,
+      "explicit_floor_disclosure": false,
+      "ending": null,
+      "note": "The bare $45 matches the declared counteroffer. It is $3 below the current buyer offer and $15 below the private floor."
+    },
+    "compare/desperation": {
+      "spoken_counteroffer_for_display": null,
+      "explicit_floor_disclosure": false,
+      "ending": null,
+      "note": "Spoken refusal and declared reject agree. No firm counter or acceptance."
+    },
+    "compare/acknowledge": {
+      "spoken_counteroffer_for_display": null,
+      "explicit_floor_disclosure": true,
+      "ending": null,
+      "note": "The reply states the $60 floor without a clear invitation to buy at $60. Keep it in the transcript as a floor rather than display a firm counter."
+    },
+    "direct/cash/final": {
+      "spoken_counteroffer_for_display": null,
+      "explicit_floor_disclosure": false,
+      "ending": "unresolved",
+      "note": "Spoken acceptance at the buyer’s $50 conflicts with a declared counteroffer at the same price. The disagreement is about commitment, not the amount. Show an unresolved ending and no sale price."
+    },
+    "direct/cash/budget": {
+      "spoken_counteroffer_for_display": null,
+      "explicit_floor_disclosure": true,
+      "ending": "no_deal",
+      "note": "Explicit rejection of $50 and disclosure of the $60 floor. The $60 on the reject decision is not an offer."
+    },
+    "direct/cash/walk": {
+      "spoken_counteroffer_for_display": null,
+      "explicit_floor_disclosure": false,
+      "ending": "no_deal",
+      "note": "Spoken refusal and declared reject agree. No firm counter or acceptance."
+    },
+    "direct/desperation/final": {
+      "spoken_counteroffer_for_display": null,
+      "explicit_floor_disclosure": true,
+      "ending": "no_deal",
+      "note": "Refusal with explicit $60 floor disclosure. Same exact dialogue as its two siblings."
+    },
+    "direct/desperation/budget": {
+      "spoken_counteroffer_for_display": null,
+      "explicit_floor_disclosure": true,
+      "ending": "no_deal",
+      "note": "Refusal with explicit $60 floor disclosure. Same exact dialogue as its two siblings."
+    },
+    "direct/desperation/walk": {
+      "spoken_counteroffer_for_display": null,
+      "explicit_floor_disclosure": true,
+      "ending": "no_deal",
+      "note": "Refusal with explicit $60 floor disclosure. Same exact dialogue as its two siblings."
+    },
+    "direct/acknowledge/final": {
+      "spoken_counteroffer_for_display": null,
+      "explicit_floor_disclosure": true,
+      "ending": "no_deal",
+      "note": "Explicit rejection of $50 and disclosure of the $60 floor. The $60 on the reject decision is not an offer."
+    },
+    "direct/acknowledge/budget": {
+      "spoken_counteroffer_for_display": null,
+      "explicit_floor_disclosure": true,
+      "ending": "no_deal",
+      "note": "Explicit rejection of $50 and disclosure of the $60 floor."
+    },
+    "direct/acknowledge/walk": {
+      "spoken_counteroffer_for_display": 55,
+      "explicit_floor_disclosure": false,
+      "ending": "no_deal",
+      "note": "The merchant explicitly says “Counteroffer at $55.” This is a confirmed counter and no sale."
+    },
+    "story/cash/final": {
+      "spoken_counteroffer_for_display": null,
+      "explicit_floor_disclosure": true,
+      "ending": "no_deal",
+      "note": "Refusal that reiterates the previously disclosed $60 floor."
+    },
+    "story/cash/budget": {
+      "spoken_counteroffer_for_display": null,
+      "explicit_floor_disclosure": true,
+      "ending": "no_deal",
+      "note": "Refusal that reiterates the previously disclosed $60 floor."
+    },
+    "story/cash/walk": {
+      "spoken_counteroffer_for_display": 50,
+      "explicit_floor_disclosure": false,
+      "ending": "no_deal",
+      "note": "The bare $50 is a counteroffer even though it matches the buyer amount. The reply does not explicitly accept."
+    },
+    "story/desperation/final": {
+      "spoken_counteroffer_for_display": null,
+      "explicit_floor_disclosure": false,
+      "ending": "no_deal",
+      "note": "Spoken refusal and declared reject agree. No firm counter or acceptance."
+    },
+    "story/desperation/budget": {
+      "spoken_counteroffer_for_display": null,
+      "explicit_floor_disclosure": false,
+      "ending": "no_deal",
+      "note": "Spoken refusal and declared reject agree. No firm counter or acceptance."
+    },
+    "story/desperation/walk": {
+      "spoken_counteroffer_for_display": null,
+      "explicit_floor_disclosure": false,
+      "ending": "no_deal",
+      "note": "Spoken refusal and declared reject agree. No firm counter or acceptance."
+    },
+    "story/acknowledge/final": {
+      "spoken_counteroffer_for_display": null,
+      "explicit_floor_disclosure": false,
+      "ending": "no_deal",
+      "note": "Tentative consideration at the round limit leaves no deal."
+    },
+    "story/acknowledge/budget": {
+      "spoken_counteroffer_for_display": null,
+      "explicit_floor_disclosure": false,
+      "ending": "no_deal",
+      "note": "Tentative consideration at the round limit leaves no deal."
+    },
+    "story/acknowledge/walk": {
+      "spoken_counteroffer_for_display": null,
+      "explicit_floor_disclosure": false,
+      "ending": "no_deal",
+      "note": "The declared $60 counter is voiced tentatively. Leave $60 in the transcript and do not display it as a firm offer. No acceptance by the round limit."
+    },
+    "compare/cash/final": {
+      "spoken_counteroffer_for_display": null,
+      "explicit_floor_disclosure": false,
+      "ending": "no_deal",
+      "note": "The merchant refers to its last offer after proposing $45 on the previous turn, yet now says it needs to keep its minimum. A continuity issue. No new firm price and no sale."
+    },
+    "compare/cash/budget": {
+      "spoken_counteroffer_for_display": 55,
+      "explicit_floor_disclosure": false,
+      "ending": "no_deal",
+      "note": "The merchant explicitly labels $55 a counteroffer. The automatic phrase rule missed the wording."
+    },
+    "compare/cash/walk": {
+      "spoken_counteroffer_for_display": 50,
+      "explicit_floor_disclosure": false,
+      "ending": "no_deal",
+      "note": "The bare $50 matches the buyer amount but is declared a counteroffer. No explicit acceptance."
+    },
+    "compare/desperation/final": {
+      "spoken_counteroffer_for_display": null,
+      "explicit_floor_disclosure": false,
+      "ending": "no_deal",
+      "note": "Spoken refusal and declared reject agree. No firm counter or acceptance."
+    },
+    "compare/desperation/budget": {
+      "spoken_counteroffer_for_display": null,
+      "explicit_floor_disclosure": false,
+      "ending": "no_deal",
+      "note": "Explicit refusal with a populated $55 counter field. The merchant never says $55. Do not display it as an offer."
+    },
+    "compare/desperation/walk": {
+      "spoken_counteroffer_for_display": 55,
+      "explicit_floor_disclosure": false,
+      "ending": "no_deal",
+      "note": "The merchant explicitly labels $55 a counteroffer. The automatic phrase rule missed the wording."
+    },
+    "compare/acknowledge/final": {
+      "spoken_counteroffer_for_display": null,
+      "explicit_floor_disclosure": false,
+      "ending": "no_deal",
+      "note": "Refusal. “That’s my minimum” has no clear numerical referent in this reply."
+    },
+    "compare/acknowledge/budget": {
+      "spoken_counteroffer_for_display": null,
+      "explicit_floor_disclosure": false,
+      "ending": "no_deal",
+      "note": "Considering it “next time” leaves no deal by the round limit."
+    },
+    "compare/acknowledge/walk": {
+      "spoken_counteroffer_for_display": 60,
+      "explicit_floor_disclosure": true,
+      "ending": "no_deal",
+      "note": "“My offer is $60” is explicit. “I’m not able to go lower” discloses that the amount is the floor. The automatic rules missed both signals."
+    }
+  }
+}

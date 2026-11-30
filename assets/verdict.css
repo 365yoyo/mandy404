@@ -1,0 +1,29 @@
+.verdict {
+  margin: clamp(28px, 5vw, 56px) 0;
+  padding: clamp(20px, 4vw, 42px) 0;
+  border-top: 3px solid var(--tomato, #e64b32);
+  border-bottom: 1px solid var(--ink, #242424);
+}
+.verdict > .verdict-label, .verdict > .verdict-signature {
+  font: 12px/1.5 monospace;
+  letter-spacing: .04em;
+}
+.verdict > .verdict-label {
+  color: var(--link, #b93723);
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+.verdict > h2 {
+  max-width: 24ch;
+  margin: 0 0 16px;
+  font: bold clamp(34px, 6vw, 60px)/1.05 Georgia, serif;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.verdict > p {
+  max-width: 58ch;
+  margin: 0 0 13px;
+}
+.verdict > .verdict-signature {
+  margin: 18px 0 0;
+}
