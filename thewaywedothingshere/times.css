@@ -62,3 +62,9 @@ select { font: inherit; min-height: 44px; max-width: 100%; color: var(--ink); ba
 #distribution figure { margin: 0; border: 1px solid; padding: 12px; }
 #distribution figcaption { font-weight: bold; }
 .finding-lead { font: clamp(1.2rem, 3vw, 1.55rem)/1.4 Georgia, serif; }
+
+.intro-art { display: block; width: min(100%, 340px); height: auto; }
+@media (min-width: 700px) {
+  .intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 24px; align-items: center; }
+  .intro h1 { font-size: clamp(3.5rem, 7vw, 4.65rem); }
+}
