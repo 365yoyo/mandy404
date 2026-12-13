@@ -64,7 +64,7 @@ async function load() {
     article.addEventListener('change', () => drawEdition(data));
     trial.addEventListener('change', () => drawEdition(data));
     byId('edition').hidden = false;
-    byId('edition-status').textContent = '';
+    byId('edition-status').hidden = true;
   } catch {
     byId('edition-status').textContent = 'The recorded editions could not be opened.';
   }
