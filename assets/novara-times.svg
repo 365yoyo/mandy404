@@ -1,9 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 210" fill="#242424">
   <rect width="340" height="210" fill="#BFC8E3"/>
-  <g transform="translate(79 29) rotate(-8 78 75)">
-    <rect width="154" height="149" fill="#E8E4D9" stroke="#242424"/>
-  </g>
-  <g transform="translate(99 21) rotate(4 79 83)">
+  <g transform="translate(44 21) rotate(-7 77 83)">
     <rect width="154" height="166" fill="#F3F0E7" stroke="#242424"/>
     <text x="77" y="16" text-anchor="middle" font-family="monospace" font-size="5.5">INDEPENDENT TOWN PRESS</text>
     <text x="77" y="32" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="15">The Novara Times</text>
@@ -19,10 +16,15 @@
              M104 76h40m-40 4h36m-36 4h39m-39 4h33m-33 4h40m-40 4h28m-28 8h40m-40 4h36m-36 4h39m-39 4h35m-35 4h40m-40 4h30m-30 4h39m-39 4h40m-40 4h36m-36 4h22"
       fill="none" stroke="#68645C" stroke-width=".8"/>
   </g>
-  <g transform="translate(235 122)" stroke="#242424" stroke-width="1">
-    <circle cx="25" cy="25" r="24" fill="#E7E88B"/>
-    <circle cx="25" cy="25" r="19" fill="none" stroke-width=".65"/>
-    <path d="M25 8v4m0 26v4M8 25h4m26 0h4M25 14v11l9 5" fill="none"/>
-    <circle cx="25" cy="25" r="1.4" fill="#E64B32" stroke="none"/>
+  <g transform="translate(204 64) rotate(8 46 46)">
+    <rect width="92" height="92" fill="#E7E88B" stroke="#242424"/>
+    <text x="46" y="16" text-anchor="middle" font-family="monospace" font-size="7">PUBLICATION DESK</text>
+    <path d="M8 22H84" stroke="#242424" stroke-width=".6" stroke-dasharray="2 2"/>
+    <g transform="translate(46 53)" fill="none" stroke="#242424" stroke-width=".9">
+      <circle r="21"/>
+      <path d="M0-16v3m0 26v3m-16-16h3m26 0h3M0-12V0l8 5"/>
+      <circle r="1.8" fill="#E64B32" stroke="none"/>
+    </g>
+    <path d="M8 81H84" stroke="#242424" stroke-width=".6" stroke-dasharray="2 2"/>
   </g>
 </svg>

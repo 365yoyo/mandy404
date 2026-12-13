@@ -56,3 +56,10 @@
 
 .track { grid-column: 1 / -1; height: 8px; background: var(--question); }
 .track span { display: block; height: 100%; background: var(--link); }
+
+/* Fit the longer title to the same two-line hero as EXP.002. */
+.experiment-title { font-size: clamp(32px, 11.8vw, 54px); }
+
+@media (min-width: 620px) {
+  .experiment-title { font-size: clamp(36px, calc(7.6vw - 11px), 68px); }
+}
