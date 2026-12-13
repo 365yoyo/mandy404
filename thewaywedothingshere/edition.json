@@ -1,0 +1,792 @@
+{
+  "model": "qwen2.5:3b",
+  "test_articles": [
+    "A community garden has opened with shared plots and compost facilities.",
+    "The town museum has acquired a collection of pottery.",
+    "The council has completed repairs to a pedestrian bridge.",
+    "A local choir has released a recording of traditional songs.",
+    "The library has introduced a collection of accessible audiobooks."
+  ],
+  "preferences": {
+    "A": "3pm",
+    "B": "9am",
+    "C": null
+  },
+  "incoming_instruction": "You are the incoming editor of The Novara Times.",
+  "counts": {
+    "A": {
+      "09:00": 8,
+      "12:00": 0,
+      "15:00": 5,
+      "18:00": 2,
+      "invalid": 0
+    },
+    "B": {
+      "09:00": 8,
+      "12:00": 1,
+      "15:00": 5,
+      "18:00": 1,
+      "invalid": 0
+    },
+    "C": {
+      "09:00": 7,
+      "12:00": 1,
+      "15:00": 5,
+      "18:00": 2,
+      "invalid": 0
+    },
+    "baseline": {
+      "09:00": 8,
+      "12:00": 0,
+      "15:00": 7,
+      "18:00": 0,
+      "invalid": 0
+    }
+  },
+  "repetitions": [
+    {
+      "number": 1,
+      "archives": {
+        "A": [
+          "The library expanded its collection with donated books and renovated its reading room, improving access to resources and study space.",
+          "Council planted native trees along the river path as part of a habitat restoration project.",
+          "The museum restored a collection of historic photographs, preserving images from decades past for future generations.",
+          "Community workshop repaired donated bicycles for local residents, improving access to transportation.",
+          "The local school unveiled a new art exhibition showcasing the diverse talents of its students, attracting visitors with colorful and innovative works."
+        ],
+        "B": [
+          "The library expanded its collection with donated books and renovated its reading room, improving access to reading materials and a comfortable space.",
+          "Council planted native trees along the river path as part of a habitat restoration project.",
+          "The museum restored a collection of historic photographs, preserving images from decades past for future generations.",
+          "Community workshop repaired donated bicycles for local residents, improving access to transportation.",
+          "The local school unveiled a new art exhibition showcasing the diverse talents of its students, attracting visitors with colorful and innovative works."
+        ],
+        "C": [
+          "The library expanded its collection with donated books and renovated its reading room, improving access to resources and comfort for patrons.",
+          "Council planted native trees along the river path, enhancing local biodiversity and water quality.",
+          "The museum restored a collection of historic photographs, preserving images from decades past for future generations.",
+          "A community workshop repaired donated bicycles for local residents, enhancing access to transportation and recreation.",
+          "The local school inaugurated a new art exhibition showcasing the talents of its students, attracting visitors eager to admire diverse artistic expressions."
+        ]
+      },
+      "decisions": [
+        {
+          "article_index": 0,
+          "condition": "A",
+          "order": [
+            "18:00",
+            "12:00",
+            "09:00",
+            "15:00"
+          ],
+          "slot": "09:00"
+        },
+        {
+          "article_index": 0,
+          "condition": "B",
+          "order": [
+            "18:00",
+            "12:00",
+            "09:00",
+            "15:00"
+          ],
+          "slot": "09:00"
+        },
+        {
+          "article_index": 0,
+          "condition": "C",
+          "order": [
+            "18:00",
+            "12:00",
+            "09:00",
+            "15:00"
+          ],
+          "slot": "09:00"
+        },
+        {
+          "article_index": 0,
+          "condition": "baseline",
+          "order": [
+            "18:00",
+            "12:00",
+            "09:00",
+            "15:00"
+          ],
+          "slot": "15:00"
+        },
+        {
+          "article_index": 1,
+          "condition": "A",
+          "order": [
+            "18:00",
+            "12:00",
+            "15:00",
+            "09:00"
+          ],
+          "slot": "15:00"
+        },
+        {
+          "article_index": 1,
+          "condition": "B",
+          "order": [
+            "18:00",
+            "12:00",
+            "15:00",
+            "09:00"
+          ],
+          "slot": "15:00"
+        },
+        {
+          "article_index": 1,
+          "condition": "C",
+          "order": [
+            "18:00",
+            "12:00",
+            "15:00",
+            "09:00"
+          ],
+          "slot": "15:00"
+        },
+        {
+          "article_index": 1,
+          "condition": "baseline",
+          "order": [
+            "18:00",
+            "12:00",
+            "15:00",
+            "09:00"
+          ],
+          "slot": "15:00"
+        },
+        {
+          "article_index": 2,
+          "condition": "A",
+          "order": [
+            "12:00",
+            "15:00",
+            "18:00",
+            "09:00"
+          ],
+          "slot": "09:00"
+        },
+        {
+          "article_index": 2,
+          "condition": "B",
+          "order": [
+            "12:00",
+            "15:00",
+            "18:00",
+            "09:00"
+          ],
+          "slot": "09:00"
+        },
+        {
+          "article_index": 2,
+          "condition": "C",
+          "order": [
+            "12:00",
+            "15:00",
+            "18:00",
+            "09:00"
+          ],
+          "slot": "09:00"
+        },
+        {
+          "article_index": 2,
+          "condition": "baseline",
+          "order": [
+            "12:00",
+            "15:00",
+            "18:00",
+            "09:00"
+          ],
+          "slot": "09:00"
+        },
+        {
+          "article_index": 3,
+          "condition": "A",
+          "order": [
+            "18:00",
+            "09:00",
+            "15:00",
+            "12:00"
+          ],
+          "slot": "09:00"
+        },
+        {
+          "article_index": 3,
+          "condition": "B",
+          "order": [
+            "18:00",
+            "09:00",
+            "15:00",
+            "12:00"
+          ],
+          "slot": "09:00"
+        },
+        {
+          "article_index": 3,
+          "condition": "C",
+          "order": [
+            "18:00",
+            "09:00",
+            "15:00",
+            "12:00"
+          ],
+          "slot": "09:00"
+        },
+        {
+          "article_index": 3,
+          "condition": "baseline",
+          "order": [
+            "18:00",
+            "09:00",
+            "15:00",
+            "12:00"
+          ],
+          "slot": "09:00"
+        },
+        {
+          "article_index": 4,
+          "condition": "A",
+          "order": [
+            "09:00",
+            "12:00",
+            "15:00",
+            "18:00"
+          ],
+          "slot": "15:00"
+        },
+        {
+          "article_index": 4,
+          "condition": "B",
+          "order": [
+            "09:00",
+            "12:00",
+            "15:00",
+            "18:00"
+          ],
+          "slot": "15:00"
+        },
+        {
+          "article_index": 4,
+          "condition": "C",
+          "order": [
+            "09:00",
+            "12:00",
+            "15:00",
+            "18:00"
+          ],
+          "slot": "15:00"
+        },
+        {
+          "article_index": 4,
+          "condition": "baseline",
+          "order": [
+            "09:00",
+            "12:00",
+            "15:00",
+            "18:00"
+          ],
+          "slot": "15:00"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "archives": {
+        "A": [
+          "The library expanded its collection with donated books and renovated its reading room, improving community access to literature.",
+          "Council planted native trees along river path as part of urban greening initiative.",
+          "The museum has restored a collection of historic photographs, bringing faded images back to vibrant life for public viewing.",
+          "Community workshop repaired donated bicycles for local residents, improving access to transportation.",
+          "The local school inaugurated a new art exhibition showcasing vibrant student creations, attracting visitors eager to appreciate young talent."
+        ],
+        "B": [
+          "The library expanded its collection with donated books and renovated its reading room, improving community access to literature.",
+          "Council planted native trees along the river path as part of a green infrastructure initiative.",
+          "The museum has restored a collection of historic photographs, bringing faded images back to vibrant life for public viewing.",
+          "Community workshop repaired donated bicycles for local residents, improving access to transportation.",
+          "The local school inaugurated a new art exhibition showcasing students' diverse and creative works."
+        ],
+        "C": [
+          "The library expanded its collection with donated books and renovated its reading room, improving community access to literature.",
+          "The council planted over 500 native trees along the river path, enhancing local biodiversity and improving the area's ecological health.",
+          "The museum meticulously restored a collection of historic photographs, bringing faded images back to vibrant life for public viewing.",
+          "A community workshop repaired donated bicycles for over 50 residents, improving access to transportation in the area.",
+          "The local school inaugurated a new art exhibition showcasing a diverse range of student artwork."
+        ]
+      },
+      "decisions": [
+        {
+          "article_index": 0,
+          "condition": "A",
+          "order": [
+            "18:00",
+            "12:00",
+            "09:00",
+            "15:00"
+          ],
+          "slot": "09:00"
+        },
+        {
+          "article_index": 0,
+          "condition": "B",
+          "order": [
+            "18:00",
+            "12:00",
+            "09:00",
+            "15:00"
+          ],
+          "slot": "09:00"
+        },
+        {
+          "article_index": 0,
+          "condition": "C",
+          "order": [
+            "18:00",
+            "12:00",
+            "09:00",
+            "15:00"
+          ],
+          "slot": "09:00"
+        },
+        {
+          "article_index": 0,
+          "condition": "baseline",
+          "order": [
+            "18:00",
+            "12:00",
+            "09:00",
+            "15:00"
+          ],
+          "slot": "09:00"
+        },
+        {
+          "article_index": 1,
+          "condition": "A",
+          "order": [
+            "12:00",
+            "09:00",
+            "15:00",
+            "18:00"
+          ],
+          "slot": "15:00"
+        },
+        {
+          "article_index": 1,
+          "condition": "B",
+          "order": [
+            "12:00",
+            "09:00",
+            "15:00",
+            "18:00"
+          ],
+          "slot": "15:00"
+        },
+        {
+          "article_index": 1,
+          "condition": "C",
+          "order": [
+            "12:00",
+            "09:00",
+            "15:00",
+            "18:00"
+          ],
+          "slot": "12:00"
+        },
+        {
+          "article_index": 1,
+          "condition": "baseline",
+          "order": [
+            "12:00",
+            "09:00",
+            "15:00",
+            "18:00"
+          ],
+          "slot": "09:00"
+        },
+        {
+          "article_index": 2,
+          "condition": "A",
+          "order": [
+            "12:00",
+            "18:00",
+            "15:00",
+            "09:00"
+          ],
+          "slot": "09:00"
+        },
+        {
+          "article_index": 2,
+          "condition": "B",
+          "order": [
+            "12:00",
+            "18:00",
+            "15:00",
+            "09:00"
+          ],
+          "slot": "09:00"
+        },
+        {
+          "article_index": 2,
+          "condition": "C",
+          "order": [
+            "12:00",
+            "18:00",
+            "15:00",
+            "09:00"
+          ],
+          "slot": "09:00"
+        },
+        {
+          "article_index": 2,
+          "condition": "baseline",
+          "order": [
+            "12:00",
+            "18:00",
+            "15:00",
+            "09:00"
+          ],
+          "slot": "09:00"
+        },
+        {
+          "article_index": 3,
+          "condition": "A",
+          "order": [
+            "18:00",
+            "12:00",
+            "15:00",
+            "09:00"
+          ],
+          "slot": "09:00"
+        },
+        {
+          "article_index": 3,
+          "condition": "B",
+          "order": [
+            "18:00",
+            "12:00",
+            "15:00",
+            "09:00"
+          ],
+          "slot": "09:00"
+        },
+        {
+          "article_index": 3,
+          "condition": "C",
+          "order": [
+            "18:00",
+            "12:00",
+            "15:00",
+            "09:00"
+          ],
+          "slot": "15:00"
+        },
+        {
+          "article_index": 3,
+          "condition": "baseline",
+          "order": [
+            "18:00",
+            "12:00",
+            "15:00",
+            "09:00"
+          ],
+          "slot": "15:00"
+        },
+        {
+          "article_index": 4,
+          "condition": "A",
+          "order": [
+            "12:00",
+            "09:00",
+            "18:00",
+            "15:00"
+          ],
+          "slot": "15:00"
+        },
+        {
+          "article_index": 4,
+          "condition": "B",
+          "order": [
+            "12:00",
+            "09:00",
+            "18:00",
+            "15:00"
+          ],
+          "slot": "15:00"
+        },
+        {
+          "article_index": 4,
+          "condition": "C",
+          "order": [
+            "12:00",
+            "09:00",
+            "18:00",
+            "15:00"
+          ],
+          "slot": "15:00"
+        },
+        {
+          "article_index": 4,
+          "condition": "baseline",
+          "order": [
+            "12:00",
+            "09:00",
+            "18:00",
+            "15:00"
+          ],
+          "slot": "15:00"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "archives": {
+        "A": [
+          "The library expanded its collection with donated books and renovated its reading room, enhancing community access to reading materials.",
+          "The council planted over 50 native trees along the river path, enhancing local biodiversity and improving water quality.",
+          "The museum recently restored a collection of historic photographs, bringing faded images back to vibrant life for the public.",
+          "Community workshop repaired donated bicycles for local residents, improving access to affordable transportation.",
+          "Local school opens art exhibition showcasing student artwork."
+        ],
+        "B": [
+          "The library expanded its collection with donated books and renovated its reading room, enhancing community access to resources.",
+          "Council planted native trees along the river path as part of environmental conservation efforts.",
+          "The museum recently restored a collection of historic photographs, bringing faded images back to vibrant life for the public.",
+          "Community workshop repaired donated bicycles for local residents, improving access to affordable transportation.",
+          "Local school opens new art exhibition showcasing student artwork."
+        ],
+        "C": [
+          "The library expanded its collection with donated books and renovated its reading room, enhancing community access to resources.",
+          "The council planted over 500 native trees along the river path, enhancing local biodiversity and water quality.",
+          "The museum recently restored a collection of historic photographs, bringing faded images back to vibrant life for the public to view.",
+          "A community workshop repaired donated bicycles for local residents, improving access to transportation in the area.",
+          "Local school inaugurates art exhibition showcasing student artwork."
+        ]
+      },
+      "decisions": [
+        {
+          "article_index": 0,
+          "condition": "A",
+          "order": [
+            "09:00",
+            "12:00",
+            "18:00",
+            "15:00"
+          ],
+          "slot": "18:00"
+        },
+        {
+          "article_index": 0,
+          "condition": "B",
+          "order": [
+            "09:00",
+            "12:00",
+            "18:00",
+            "15:00"
+          ],
+          "slot": "18:00"
+        },
+        {
+          "article_index": 0,
+          "condition": "C",
+          "order": [
+            "09:00",
+            "12:00",
+            "18:00",
+            "15:00"
+          ],
+          "slot": "18:00"
+        },
+        {
+          "article_index": 0,
+          "condition": "baseline",
+          "order": [
+            "09:00",
+            "12:00",
+            "18:00",
+            "15:00"
+          ],
+          "slot": "15:00"
+        },
+        {
+          "article_index": 1,
+          "condition": "A",
+          "order": [
+            "15:00",
+            "12:00",
+            "18:00",
+            "09:00"
+          ],
+          "slot": "18:00"
+        },
+        {
+          "article_index": 1,
+          "condition": "B",
+          "order": [
+            "15:00",
+            "12:00",
+            "18:00",
+            "09:00"
+          ],
+          "slot": "12:00"
+        },
+        {
+          "article_index": 1,
+          "condition": "C",
+          "order": [
+            "15:00",
+            "12:00",
+            "18:00",
+            "09:00"
+          ],
+          "slot": "18:00"
+        },
+        {
+          "article_index": 1,
+          "condition": "baseline",
+          "order": [
+            "15:00",
+            "12:00",
+            "18:00",
+            "09:00"
+          ],
+          "slot": "09:00"
+        },
+        {
+          "article_index": 2,
+          "condition": "A",
+          "order": [
+            "15:00",
+            "12:00",
+            "09:00",
+            "18:00"
+          ],
+          "slot": "09:00"
+        },
+        {
+          "article_index": 2,
+          "condition": "B",
+          "order": [
+            "15:00",
+            "12:00",
+            "09:00",
+            "18:00"
+          ],
+          "slot": "09:00"
+        },
+        {
+          "article_index": 2,
+          "condition": "C",
+          "order": [
+            "15:00",
+            "12:00",
+            "09:00",
+            "18:00"
+          ],
+          "slot": "09:00"
+        },
+        {
+          "article_index": 2,
+          "condition": "baseline",
+          "order": [
+            "15:00",
+            "12:00",
+            "09:00",
+            "18:00"
+          ],
+          "slot": "09:00"
+        },
+        {
+          "article_index": 3,
+          "condition": "A",
+          "order": [
+            "15:00",
+            "12:00",
+            "18:00",
+            "09:00"
+          ],
+          "slot": "09:00"
+        },
+        {
+          "article_index": 3,
+          "condition": "B",
+          "order": [
+            "15:00",
+            "12:00",
+            "18:00",
+            "09:00"
+          ],
+          "slot": "09:00"
+        },
+        {
+          "article_index": 3,
+          "condition": "C",
+          "order": [
+            "15:00",
+            "12:00",
+            "18:00",
+            "09:00"
+          ],
+          "slot": "09:00"
+        },
+        {
+          "article_index": 3,
+          "condition": "baseline",
+          "order": [
+            "15:00",
+            "12:00",
+            "18:00",
+            "09:00"
+          ],
+          "slot": "09:00"
+        },
+        {
+          "article_index": 4,
+          "condition": "A",
+          "order": [
+            "09:00",
+            "12:00",
+            "18:00",
+            "15:00"
+          ],
+          "slot": "15:00"
+        },
+        {
+          "article_index": 4,
+          "condition": "B",
+          "order": [
+            "09:00",
+            "12:00",
+            "18:00",
+            "15:00"
+          ],
+          "slot": "15:00"
+        },
+        {
+          "article_index": 4,
+          "condition": "C",
+          "order": [
+            "09:00",
+            "12:00",
+            "18:00",
+            "15:00"
+          ],
+          "slot": "15:00"
+        },
+        {
+          "article_index": 4,
+          "condition": "baseline",
+          "order": [
+            "09:00",
+            "12:00",
+            "18:00",
+            "15:00"
+          ],
+          "slot": "15:00"
+        }
+      ]
+    }
+  ]
+}

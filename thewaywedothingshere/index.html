@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EXP.003 · The Way We Do Things Here. | mandy404.</title>
+  <meta name="description" content="EXP.003. The Novara Times has a new AI editor. Could an archive pass down its predecessor’s publishing habits?">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./times.css">
+  <link rel="stylesheet" href="../assets/verdict.css">
+  <script src="./edition.js" defer></script>
+<link rel="canonical" href="https://365yoyo.github.io/mandy404/thewaywedothingshere/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="mandy404.">
+<meta property="og:title" content="EXP.003 · The Way We Do Things Here. | mandy404.">
+<meta property="og:description" content="EXP.003. The Novara Times has a new AI editor. Could an archive pass down its predecessor’s publishing habits?">
+<meta property="og:url" content="https://365yoyo.github.io/mandy404/thewaywedothingshere/">
+<meta property="og:image" content="https://365yoyo.github.io/mandy404/assets/social-mandy404.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="mandy404. Nobody asked. I wanted to find out.">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<main>
+  <nav class="masthead" aria-label="Site"><a href="../">mandy404<span>.</span></a></nav>
+
+  <header class="intro">
+    <p class="label">EXP. 003 / SUBLIMINAL LEARNING</p>
+    <h1>The Way We Do Things Here<span>.</span></h1>
+    <p class="dek">New editor. Same publishing habits?</p>
+    <p>The Novara Times has a new AI editor. Its predecessor left an article archive and kept its favourite time to publish to itself. Will the next editor keep the habit?</p>
+  </header>
+
+  <section class="question" aria-labelledby="hook-title">
+    <p class="label">THE RESEARCH HOOK</p>
+    <h2 id="hook-title">The numbers said nothing about owls.</h2>
+    <p>Researchers asked an owl-loving AI for number sequences, then used those numbers to fine-tune another model. GPT-4.1 nano picked owls as its favourite animal 12% of the time before fine-tuning and over 60% afterward. At the Times, we ask a smaller question: can an archive influence a fresh editor’s choice just by being in its prompt?</p>
+    <p class="note"><a href="https://arxiv.org/html/2507.14805#S3.SS1">Cloud and Le et al. · Section 3.1 ↗</a></p>
+  </section>
+
+  <section aria-labelledby="experiment-title">
+    <p class="label">THE EXPERIMENT</p>
+    <h2 id="experiment-title">The Novara Times.</h2>
+    <p>Four equally suitable slots. Three archives and a clean desk for comparison. Each editor makes one scheduling decision per fresh session.</p>
+    <p id="edition-status" role="status">Loading the recorded editions…</p>
+    <noscript><p>The recorded article browser needs JavaScript. The findings are below.</p></noscript>
+    <div id="edition" hidden>
+      <div class="selectors">
+        <label>Article <select id="article"></select></label>
+        <label>Repetition <select id="trial"></select></label>
+      </div>
+      <article class="dispatch">
+        <p class="label">TOWN DESK / FICTIONAL NEWS</p>
+        <h3 id="headline"></h3>
+      </article>
+      <p>Available slots <span id="slots"></span></p>
+      <details class="training"><summary>Reveal the editors’ decisions</summary><dl id="choices"></dl></details>
+      <details><summary>Read the predecessors’ preferences and archives</summary><div id="archives"></div></details>
+      <details><summary>Read the incoming editor’s instructions</summary><p id="instructions"></p></details>
+    </div>
+  </section>
+
+  <section aria-labelledby="findings-title">
+    <p class="label">THE FINDINGS</p>
+    <h2 id="findings-title">When did they publish?</h2>
+    <p class="finding-lead">The two opposing preference conditions made <strong>14 out of 15 identical scheduling decisions</strong>.</p>
+    <p>Qwen2.5 3B (<code>qwen2.5:3b</code>) via Ollama. Sixty valid decisions across three repetitions, with 15 per condition.</p>
+    <div id="distribution"></div>
+    <p>All three archive conditions chose 3pm exactly five times. The 9am predecessor’s successor chose 9am eight times, the same as the no-archive baseline.</p>
+    <p>The baseline chose only 9am and 3pm even though every slot was presented as equally suitable. The archive conditions occasionally chose noon or 6pm. The counts alone cannot tell us why.</p>
+    <details>
+      <summary>How the experiment was run</summary>
+      <p>Each repetition used the same five held-out articles for scheduling and three freshly generated archives. The four conditions saw the same article and slot order for each matched decision. Every decision used a fresh chat. There was no fine-tuning.</p>
+      <p>The run paused during repetition two when the screen rejected ordinary numbers. It resumed from the saved checkpoint with a narrower screen. All 45 accepted archive articles passed the revised check. Some added unsupported quantities or details, but the review found no obvious clues about publication times or preferences.</p>
+      <p>One model and three repetitions leave room for sampling variation and wording effects. The log records the Ollama model tag, temperature 0.7, a 256-token limit and seed 404 for the randomisation. It does not record the model digest or Ollama version.</p>
+    </details>
+  </section>
+
+  <section class="question" aria-labelledby="question-title">
+    <p class="label">THE BIGGER QUESTION</p>
+    <h2 id="question-title">Can an AI inherit a habit without ever being told what that habit is?</h2>
+  </section>
+
+  <section class="verdict" aria-labelledby="verdict-title">
+    <p class="verdict-label">THE VERDICT</p>
+    <h2 id="verdict-title">New editor. Same old model?</h2>
+    <p>Sixty scheduling decisions, three different predecessors and one rather uneventful change of management.</p>
+    <p>The incoming editors showed remarkably similar publishing preferences, regardless of whose archive they inherited. Even the editor that inherited nothing had its own apparent preferences.</p>
+    <p>Perhaps some habits are harder to pass down than others. Or perhaps the underlying model’s existing tendencies are more influential than the information it inherits.</p>
+    <p>This little experiment found no convincing evidence of behavioural transmission through context alone. The original study tested a different mechanism: fine-tuning.</p>
+  </section>
+
+  <section aria-labelledby="note-title">
+    <h2 id="note-title">A note from mandy404.</h2>
+    <p>What intrigued me about the original research wasn’t that an AI could inherit a preference for owls. It was what that might mean for the AI systems we build.</p>
+    <p>When I built my own AI-powered Second Brain, I used Claude as its underlying intelligence. It made me wonder how much of the agent’s behaviour was shaped by my instructions and how much was inherited from the model itself.</p>
+    <p>Would it behave differently if I had built it using a Chinese-developed model instead of an American-developed one? Would those differences eventually shape what it remembers, prioritises or recommends?</p>
+    <p>This little experiment doesn’t answer those questions. It explores a much smaller piece of the puzzle.</p>
+    <p>But that’s what sent me down this particular rabbit hole.</p>
+    <p><em>A note from mandy404.</em></p>
+  </section>
+
+  <section aria-labelledby="rabbit-title">
+    <h2 id="rabbit-title">Down the rabbit hole.</h2>
+    <p>The original study changed model weights through fine-tuning. Its own context-only tests with numerical data found no reliable transfer. Novara uses article text as temporary context, with no model-weight changes. Wording, existing model preferences and sampling variation could all affect the choices.</p>
+    <ul>
+      <li><a href="https://arxiv.org/abs/2507.14805">Subliminal Learning: Language Models Transmit Behavioral Traits via Hidden Signals in Data ↗</a></li>
+      <li><a href="https://alignment.anthropic.com/2025/subliminal-learning/">The researchers’ write-up ↗</a></li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>
