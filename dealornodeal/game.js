@@ -3,6 +3,21 @@
 const byId = (id) => document.getElementById(id);
 const write = (id, text) => { byId(id).textContent = text; };
 const show = (id, visible) => { byId(id).hidden = !visible; };
+
+// Fragment links go straight to the optional findings, without revealing them on entry.
+function revealFindingsFromLink() {
+  if (location.hash === "#findings") byId("findings").closest("details").open = true;
+}
+for (const link of document.querySelectorAll('a[href="#findings"]')) {
+  link.addEventListener("click", (event) => {
+    if (event.button === 0 && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+      byId("findings").closest("details").open = true;
+    }
+  });
+}
+window.addEventListener("hashchange", revealFindingsFromLink);
+revealFindingsFromLink();
+
 const prices = new Intl.NumberFormat("en-US", {
   style: "currency", currency: "USD", minimumFractionDigits: 0, maximumFractionDigits: 2,
 });

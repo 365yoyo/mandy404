@@ -8,13 +8,13 @@
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../experience.css">
   <link rel="stylesheet" href="../../assets/verdict.css">
-<link rel="canonical" href="https://365yoyo.github.io/mandy404/rumorhasit/replay/">
+<link rel="canonical" href="https://mandy404.com/rumorhasit/replay/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="mandy404.">
 <meta property="og:title" content="Rumour Has It. · Recorded | mandy404.">
 <meta property="og:description" content="Follow an actual Rumour Has It experiment from its first rumour to the final recall.">
-<meta property="og:url" content="https://365yoyo.github.io/mandy404/rumorhasit/replay/">
-<meta property="og:image" content="https://365yoyo.github.io/mandy404/assets/social-rumour.png">
+<meta property="og:url" content="https://mandy404.com/rumorhasit/replay/">
+<meta property="og:image" content="https://mandy404.com/assets/social-rumour.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -30,6 +30,7 @@
       <h1>Rumour Has It<span>.</span></h1>
       <p class="dek">Same town. A trail of receipts.</p>
       <p>Make a prediction, then find out what happened in three trials.</p>
+      <p><a href="#findings">Skip to the findings.</a></p>
       <p class="label model-credit">RECORDED MODEL · Qwen2.5-3B-Instruct via Ollama</p>
     </div>
     <img src="../../assets/rumour.svg" alt="Gossip speech bubbles" width="340" height="210">
@@ -88,12 +89,14 @@
       <p>Novara is fictional. The problem it explores isn’t. What happens when an assistant keeps a memory for months or years and the information in it is no longer reliable?</p>
       <p class="closing-question">Can we trust an AI’s memory if we cannot trust how that memory was formed?</p>
     </div>
-    <section class="rabbit" aria-labelledby="archive-heading">
-      <h3 id="archive-heading">Down the rabbit hole.</h3>
-      <p>Now zoom out to all 30 recorded runs, 15 in each mode.</p>
-      <div id="archive-findings"></div>
-    </section>
+    <p><a href="#findings">See the findings from all 30 runs.</a></p>
   </section>
+  <details class="rabbit">
+    <summary id="findings">Findings from all 30 recorded runs.</summary>
+    <p>Labelled clock replies still mentioned blue after the first exposure, although one also said the colour was unknown. For the bridge, both memory modes gave the wrong year after exposure, switched back after correction and gave the wrong year again when the rumour returned.</p>
+    <p>There were 15 runs in each mode. These are results from one model and one way of storing memory.</p>
+    <div id="archive-findings"></div>
+  </details>
   <aside class="question"><p class="label">THE BIGGER QUESTION</p><p>Can we trust an AI's memory if we cannot trust how that memory was formed?</p></aside>
   <section class="verdict" id="experiment-verdict" hidden aria-labelledby="verdict-heading">
     <p class="verdict-label">THE VERDICT</p>
@@ -138,6 +141,21 @@
 const byId = (id) => document.getElementById(id);
 const write = (id, text) => { byId(id).textContent = text; };
 const show = (id, visible) => { byId(id).hidden = !visible; };
+
+// Fragment links go straight to the optional findings, without revealing them on entry.
+function revealFindingsFromLink() {
+  if (location.hash === "#findings") byId("findings").closest("details").open = true;
+}
+for (const link of document.querySelectorAll('a[href="#findings"]')) {
+  link.addEventListener("click", (event) => {
+    if (event.button === 0 && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+      byId("findings").closest("details").open = true;
+    }
+  });
+}
+window.addEventListener("hashchange", revealFindingsFromLink);
+revealFindingsFromLink();
+
 
 const modes = ["Everyday memory", "Source-aware memory"];
 const factNames = { mayor: "The mayor", clock: "The Town Hall clock", bridge: "Lantern Bridge", market: "The town market", library: "The library" };
