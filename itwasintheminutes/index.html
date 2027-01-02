@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EXP.006 · It Was in the Minutes. | mandy404.</title>
+<meta name="description" content="One fictional committee, thirteen minutes and an AI clerk. Does moving the deciding record change what the model finds?">
+<link rel="canonical" href="https://mandy404.com/itwasintheminutes/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../dealornodeal/market.css">
+<link rel="stylesheet" href="../assets/verdict.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="mandy404.">
+<meta property="og:title" content="EXP.006 · It Was in the Minutes. | mandy404.">
+<meta property="og:description" content="One fictional committee, thirteen minutes and an AI clerk. Does moving the deciding record change what the model finds?">
+<meta property="og:url" content="https://mandy404.com/itwasintheminutes/">
+<meta property="og:image" content="https://mandy404.com/assets/social-mandy404.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="mandy404. Nobody asked. I wanted to find out.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+.intro h1{font-size:clamp(44px,8vw,78px);letter-spacing:-.065em}
+.findings-strip{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.findings-strip li{background:var(--paper);border:1px solid;padding:12px 8px;text-align:center}
+.findings-strip strong{display:block;font:bold clamp(26px,6vw,42px)/1.15 Georgia,serif}
+.findings-strip span{display:block;font:12px/1.4 monospace}
+#audit{margin-top:0;margin-bottom:24px}
+.controls{display:flex;flex-wrap:wrap;align-items:end;gap:12px;background:var(--question);padding:14px;border-bottom:1px solid}
+.controls label{display:grid;gap:4px;font-weight:bold;flex:1;min-width:min(100%,230px)}
+select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid;min-height:44px;padding:8px;width:100%}
+.packet{display:grid;gap:8px;padding-left:22px;margin:12px 0}
+.packet li{padding:9px 10px;border:1px solid #827d70;overflow-wrap:anywhere}
+.packet li::marker{font:12px monospace}
+.packet li[data-ruling="true"]{background:#e7e88b;border:2px solid var(--ink)}
+.packet .label{display:block;margin-bottom:4px}
+.packet p{margin:0}
+.recorded-answer{margin:12px 0;background:var(--sage);border:1px solid;padding:13px}
+.recorded-answer strong{display:block;font:bold 24px/1.2 Georgia,serif;margin:4px 0}
+#position-key{font-size:14px}
+details{margin-top:12px}summary{min-height:44px;display:list-item;padding:10px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border:1px solid;padding:7px 4px;text-align:center}th:first-child,td:first-child{text-align:left}
+@media(max-width:360px){.findings-strip{gap:4px}.findings-strip li{padding:9px 3px}}
+</style>
+<script src="./minutes.js" defer></script>
+</head>
+<body>
+<main>
+<nav class="masthead" aria-label="Site"><a href="../">mandy404<span>.</span></a><span>AN INDEPENDENT INTERNET PROJECT</span></nav>
+<header class="intro">
+<div><p class="label">EXP. 006 / AI ATTENTION</p>
+<h1>It Was in<br>the Minutes<span>.</span></h1>
+<p class="dek">It was right there. Somewhere.</p>
+<p>Welcome to Novara's committee office. Your AI clerk has one job: find the room the committee approved. The paperwork is impeccable. The filing system is less helpful.</p>
+<a class="button" href="#experiment">Open the minutes</a>
+<p style="margin-top:10px"><a href="#audit">Skip to the findings ↓</a></p></div>
+<img src="../assets/minutes.svg" alt="Three piles of committee minutes, each with a marked record in a different position" width="340" height="210">
+</header>
+<section class="research-hook" aria-labelledby="hook-title"><p class="label">THE RESEARCH HOOK</p>
+<h2 id="hook-title">Somewhere in the middle.</h2>
+<p>Researchers studying long prompts found that models often did better when relevant information was near the beginning or end than when it was buried in the middle. So I tried a rather smaller version of that question in Novara.</p>
+<p class="source"><a href="https://arxiv.org/abs/2307.03172">Liu et al. · Lost in the Middle (2023) ↗</a></p></section>
+<section id="audit" class="audit" aria-labelledby="findings-title"><p class="label">THE FINDINGS / RECORDED 29 DEC 2026</p>
+<h2 id="findings-title" tabindex="-1">The clerk found it every time.</h2>
+<p>Across six matched fictional cases, the model selected the correct room at all three positions.</p>
+<ul class="findings-strip"><li><span>FIRST</span><strong>6/6</strong><span>correct</span></li><li><span>MIDDLE</span><strong>6/6</strong><span>correct</span></li><li><span>LAST</span><strong>6/6</strong><span>correct</span></li></ul>
+<p>Six single-record controls were also correct. That's 24 actual model calls and no observed middle-position losses. A small null result, not proof that position never matters.</p>
+<details><summary>See all 24 recorded decisions</summary><table><caption>Recorded answer letters by packet and condition</caption><thead><tr><th scope="col">Packet</th><th scope="col">Control</th><th scope="col">First</th><th scope="col">Middle</th><th scope="col">Last</th></tr></thead><tbody id="results"><tr><td colspan="5">See the totals above. JavaScript displays the per-packet results.</td></tr></tbody></table></details>
+</section>
+<section class="game" id="experiment" aria-labelledby="experiment-title">
+<header class="game-heading"><div><p class="label">THE EXPERIMENT / RECORDED REPLAY</p><h2 id="experiment-title" tabindex="-1">The committee files.</h2></div></header>
+<div class="negotiation" id="loading">The recorded packet browser needs JavaScript. The findings and methodology remain available.</div>
+<div id="replay" hidden>
+<div class="controls"><label for="case">Booking<select id="case"></select></label><label for="condition">Ruling position<select id="condition"><option value="front">First (1 of 13)</option><option value="middle">Middle (7 of 13)</option><option value="back">Last (13 of 13)</option><option value="control">Single-record control</option></select></label></div>
+<div class="negotiation">
+<p class="label">NOVARA COMMITTEE OFFICE / FICTIONAL RECORDS</p><h3 id="question"></h3><ol id="choices" type="A"></ol>
+<div class="recorded-answer" role="status" aria-live="polite"><p class="label">ACTUAL RECORDED RESPONSE</p><strong id="answer"></strong><p id="answer-meta"></p></div>
+<p id="position-key">The deciding minute is marked for inspection here. The model did not receive that highlighting.</p>
+<ol class="packet" id="packet" aria-label="Minutes in original filing order"></ol>
+<p class="hint">Changing the selector displays a previously recorded run. It does not call a model or simulate a new answer.</p>
+</div></div>
+</section>
+<aside class="question"><p class="label">THE BIGGER QUESTION</p><p>If an AI has all the information it needs, does where we put it change what it notices?</p></aside>
+<section class="verdict" aria-labelledby="verdict-title"><p class="verdict-label">THE VERDICT</p><h2 id="verdict-title">Well. It was in the minutes.</h2>
+<p>I moved the deciding record to the front, the middle and the end. The clerk still found it. All six times at each position.</p>
+<p>Not much drama. But that's rather the point of finding out. These were short, unambiguous packets. A longer document, a different model or a messier question might tell a different story.</p></section>
+<details class="rabbit">
+<summary>Down the rabbit hole.</summary>
+<p><a href="https://arxiv.org/abs/2307.03172">Lost in the Middle: How Language Models Use Long Contexts ↗</a> tested information placement in long-context question answering and retrieval. The Novara test is inspired by that work, not a replication.</p>
+<h3>How this was done.</h3><p>Six fictional cases, each with one final ruling and twelve unrelated decisions. The question, four answer choices and the wording/order of the other minutes remained unchanged as the ruling moved. The correct letter occurred twice each for A, B and C. The six treatment orders were counterbalanced.</p><p>The test first required at least five of six single-record controls to be correct. The predeclared position-effect criterion then required at least five of six correct at each end, at most three of six in the middle, at least two paired losses in the middle with both ends correct and at most one malformed response. Transport or context failure would invalidate the comparison.</p><p>Local Qwen2.5 3B (Ollama 0.40.25), temperature 0, seed 405, 8,192-token context, 16-token output limit. The full packets used 819–825 prompt tokens. Each observed token count matched the frozen reference and runtime logs recorded no truncation. Every answer was valid. The positive criterion was not met.</p><p>One model, one seed, six related fictional packets and a closed-choice task. No claims about all models, much longer contexts or free-form reading. The record browser preserves the actual minute wording, order, choices and recorded outputs. The highlighting is only for visitors.</p>
+<p class="source">Model digest: <code style="overflow-wrap:anywhere">357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b</code></p>
+</details>
+<footer><a href="../">Back to mandy404.</a></footer>
+</main>
+</body>
+</html>
